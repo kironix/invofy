@@ -1,0 +1,25 @@
+{
+  "Error": {
+    "description": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
+    "title": "Something went wrong!"
+  },
+  "LocaleLayout": {
+    "description": "ইনভোফাই ফ্রিল্যান্সারদের এবং ছোট ব্যবসার জন্য একটি আধুনিক চালান জেনারেটর। সেকেন্ডের মধ্যে পেশাদার চালান তৈরি করুন এবং প্রেরণ করুন।",
+    "title": "ইনভোফাই - ফ্রিল্যান্সারদের এবং ছোট ব্যবসার জন্য একটি আধুনিক চালান জেনারেটর।"
+  },
+  "IndexPage": {
+    "title": "ইনভোফাই",
+          "description": "ইনভোফাই ফ্রিল্যান্সারদের এবং ছোট ব্যবসার জন্য একটি আধুনিক চালান জেনারেটর। সেকেন্ডের মধ্যে পেশাদার চালান তৈরি করুন এবং প্রেরণ করুন।"
+  },
+  "LocaleSwitcher": {
+    "label": "Change language",
+    "locale": "{locale, select, bn {🇧🇩 বাংলা} en {🇺🇸 English} other {Unknown}}"
+  },
+  "NotFoundPage": {
+    "description": "Please double-check the browser address bar or use the navigation to go to a known page.",
+    "title": "Page not found"
+  },
+  "Manifest": {
+    "name": "Invofy"
+  }
+}
