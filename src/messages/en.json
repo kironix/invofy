@@ -3,13 +3,15 @@
     "description": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
     "title": "Something went wrong!"
   },
-  "LocaleLayout": {
+  "Metadata": {
     "description": "Invofy is a modern invoice generator for freelancers and small businesses. Create and send professional invoices in seconds.",
-    "title": "Invofy - A modern invoice generator for freelancers and small businesses."
+    "title": "Invofy - A modern invoice generator for freelancers and small businesses.",
+    "keywords": "invoice, generator, freelancers, small businesses, professional, create, send, seconds",
+    "author": "Toufiq Hasan Kiron"
   },
   "IndexPage": {
     "title": "Invofy",
-          "description": "Invofy is a modern invoice generator for freelancers and small businesses. Create and send professional invoices in seconds."
+    "description": "Invofy is a modern invoice generator for freelancers and small businesses. Create and send professional invoices in seconds."
   },
   "LocaleSwitcher": {
     "label": "Change language",

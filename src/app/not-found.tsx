@@ -1,12 +1,11 @@
-import { Link } from "@/i18n/routing";
+import BaseLayout from "@/components/base-layout";
+import NotFound from "@/components/not-found";
+import { routing } from "@/i18n/routing";
 
 export default function GlobalNotFound() {
   return (
-    <div>
-      <h1>404 - Page Not Found</h1>
-      <p>
-        <Link href="/">Go to Home</Link>
-      </p>
-    </div>
+    <BaseLayout locale={routing.defaultLocale}>
+      <NotFound />
+    </BaseLayout>
   );
 }

@@ -1,0 +1,31 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+
+type Props = {
+  error: Error;
+  reset(): void;
+};
+
+export default function Error({ error, reset }: Props) {
+  const t = useTranslations("Error");
+
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return (
+    <div className="flex h-screen flex-col items-center justify-center">
+      {t.rich("description", {
+        p: (chunks) => <p className="mt-4">{chunks}</p>,
+        retry: (chunks) => (
+          <Button variant="rainbow" onClick={reset} type="button">
+            {chunks}
+          </Button>
+        ),
+      })}
+    </div>
+  );
+}
