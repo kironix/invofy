@@ -1,12 +1,24 @@
+import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/routing";
+import { FileOutput } from "lucide-react";
 import { useTranslations } from "next-intl";
-import Navbar from "./navbar";
 
 export default function Home() {
   const t = useTranslations("IndexPage");
 
   return (
-    <div className="mx-auto w-full max-w-7xl p-4 lg:p-0">
-      <Navbar />
+    <div className="flex h-screen flex-col items-center justify-center gap-3 text-center">
+      <h1 className="text-3xl font-bold">{t("title")}</h1>
+      <p className="text-balance">{t("description")}</p>
+      <Link
+        href="/generate"
+        className={buttonVariants({
+          variant: "rainbow",
+          className: "mt-4",
+        })}
+      >
+        <FileOutput /> {t("generateInvoice")}
+      </Link>
     </div>
   );
 }

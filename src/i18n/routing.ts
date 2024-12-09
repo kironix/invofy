@@ -7,12 +7,7 @@ export const routing = defineRouting({
   defaultLocale: Object.values(LOCALES)[0].code,
   pathnames: {
     "/": "/",
-    "/pathnames": Object.fromEntries(
-      Object.values(LOCALES).map((locale) => [
-        locale.code,
-        `/${locale.code}/pathnames`,
-      ]),
-    ),
+    "/generate": "/generate",
   },
 });
 

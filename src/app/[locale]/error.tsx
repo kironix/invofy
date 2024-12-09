@@ -19,7 +19,7 @@ export default function Error({ error, reset }: Props) {
   return (
     <div className="flex h-screen flex-col items-center justify-center">
       {t.rich("description", {
-        p: (chunks) => <p className="mt-4">{chunks}</p>,
+        p: (chunks) => <p className="text-balance text-center">{chunks}</p>,
         retry: (chunks) => (
           <Button variant="rainbow" onClick={reset} type="button">
             {chunks}

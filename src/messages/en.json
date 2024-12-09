@@ -11,7 +11,8 @@
   },
   "IndexPage": {
     "title": "Invofy",
-    "description": "Invofy is a modern invoice generator for freelancers and small businesses. Create and send professional invoices in seconds."
+    "description": "Invofy is a modern invoice generator for freelancers and small businesses. Create and send professional invoices in seconds.",
+    "generateInvoice": "Generate Invoice"
   },
   "LocaleSwitcher": {
     "label": "Change language",
