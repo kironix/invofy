@@ -41,9 +41,7 @@ const fieldValidators = {
     }),
 
   // Dates
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.\d{3}Z$/, {
-    message: "Must be a valid date",
-  }),
+  date: z.string(),
 
   // Items
   quantity: z.coerce

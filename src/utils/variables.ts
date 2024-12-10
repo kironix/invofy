@@ -124,8 +124,8 @@ export const FORM_FILL_VALUES = {
   details: {
     invoiceLogo: "",
     invoiceNumber: "INV0001",
-    invoiceDate: new Date().toISOString(),
-    dueDate: new Date().toISOString(),
+    invoiceDate: "2024-12-10T05:35:59.983Z",
+    dueDate: "2024-12-10T05:35:59.983Z",
     items: [
       {
         name: "Product 1",
@@ -180,30 +180,3 @@ export const FORM_FILL_VALUES = {
     pdfTemplate: 1,
   },
 };
-
-/**
- * Tabs for the invoice editor
- */
-
-export const tabs = [
-  {
-    label: "From & To",
-    value: "fromTo",
-  },
-  {
-    label: "Invoice Details",
-    value: "invoiceDetails",
-  },
-  {
-    label: "Line Items",
-    value: "lineItems",
-  },
-  {
-    label: "Payment Info",
-    value: "paymentInfo",
-  },
-  {
-    label: "Summary",
-    value: "summary",
-  },
-];

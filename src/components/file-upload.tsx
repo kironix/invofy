@@ -61,6 +61,7 @@ export default function FileUpload<T extends FieldValues>({
         </p>
         <input
           type="file"
+          accept="image/*"
           id={file ? "" : name}
           name={file ? "" : name}
           hidden

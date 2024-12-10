@@ -10,8 +10,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { InvoiceSchemaType } from "@/utils/schemas";
-import { tabs } from "@/utils/variables";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { UseFormReturn } from "react-hook-form";
 import FromTo from "./forms/from-to";
@@ -25,6 +25,36 @@ interface EditorProps {
 }
 
 export default function Editor({ form }: EditorProps) {
+  const t = useTranslations("form");
+
+  const tabs = [
+    {
+      step: t("wizard.fromAndTo.step"),
+      label: t("wizard.fromAndTo.name"),
+      value: "fromAndTo",
+    },
+    {
+      step: t("wizard.invoiceDetails.step"),
+      label: t("wizard.invoiceDetails.name"),
+      value: "invoiceDetails",
+    },
+    {
+      step: t("wizard.lineItems.step"),
+      label: t("wizard.lineItems.name"),
+      value: "lineItems",
+    },
+    {
+      step: t("wizard.paymentInfo.step"),
+      label: t("wizard.paymentInfo.name"),
+      value: "paymentInfo",
+    },
+    {
+      step: t("wizard.summary.step"),
+      label: t("wizard.summary.name"),
+      value: "summary",
+    },
+  ];
+
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>(tabs[0]);
 
   const handleTabChange = (tab: (typeof tabs)[number]) => {
@@ -50,12 +80,12 @@ export default function Editor({ form }: EditorProps) {
   return (
     <Card className="h-fit">
       <CardHeader>
-        <CardTitle>Invoice</CardTitle>
-        <CardDescription>Create a new invoice</CardDescription>
+        <CardTitle>{t("title")}</CardTitle>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap items-center gap-2">
-          {tabs.map((tab, i) => (
+          {tabs.map((tab) => (
             <Button
               key={tab.value}
               type="button"
@@ -63,12 +93,12 @@ export default function Editor({ form }: EditorProps) {
               size="sm"
               onClick={() => handleTabChange(tab)}
             >
-              {i + 1}. {tab.label}
+              {tab.step}. {tab.label}
             </Button>
           ))}
         </div>
         <div className="my-8">
-          {activeTab.value === "fromTo" && <FromTo form={form} />}
+          {activeTab.value === "fromAndTo" && <FromTo form={form} />}
           {activeTab.value === "invoiceDetails" && (
             <InvoiceDetails form={form} />
           )}
@@ -85,7 +115,7 @@ export default function Editor({ form }: EditorProps) {
             onClick={handlePreviousTab}
             disabled={tabs.indexOf(activeTab) === 0}
           >
-            <ChevronLeft /> Prev
+            <ChevronLeft /> {t("wizard.prev")}
           </Button>
           <Button
             type="button"
@@ -93,7 +123,7 @@ export default function Editor({ form }: EditorProps) {
             onClick={handleNextTab}
             disabled={tabs.indexOf(activeTab) === tabs.length - 1}
           >
-            Next <ChevronRight />
+            {t("wizard.next")} <ChevronRight />
           </Button>
         </div>
       </CardFooter>

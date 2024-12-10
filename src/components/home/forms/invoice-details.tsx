@@ -5,6 +5,7 @@ import FormFieldWrapper from "@/components/form-field-wrapper";
 import FormInput from "@/components/form-input";
 import { Label } from "@/components/ui/label";
 import { InvoiceSchemaType } from "@/utils/schemas";
+import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
 
 interface InvoiceDetailsProps {
@@ -12,25 +13,27 @@ interface InvoiceDetailsProps {
 }
 
 export default function InvoiceDetails({ form }: InvoiceDetailsProps) {
+  const t = useTranslations("form.steps.invoiceDetails");
+
   return (
-    <FormFieldWrapper title="Invoice Details">
+    <FormFieldWrapper title={t("heading")}>
       <div className="space-y-2">
         <FileUpload
           form={form}
           name="details.invoiceLogo"
-          label="Invoice Logo"
-          placeholder="Upload Invoice Logo"
+          label={t("invoiceLogo.label")}
+          placeholder={t("invoiceLogo.placeholder")}
         />
       </div>
       <FormInput
         form={form}
         name="details.invoiceNumber"
-        label="Invoice Number"
-        placeholder="Invoice Number"
+        label={t("invoiceNumber")}
+        placeholder={t("invoiceNumber")}
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div className="space-y-2">
-          <Label>Invoice Date</Label>
+          <Label>{t("issuedDate")}</Label>
           <DateTimePicker
             granularity="day"
             displayFormat={{ hour24: "MMMM dd, yyyy" }}
@@ -43,7 +46,7 @@ export default function InvoiceDetails({ form }: InvoiceDetailsProps) {
           />
         </div>
         <div className="space-y-2">
-          <Label>Due Date</Label>
+          <Label>{t("dueDate")}</Label>
           <DateTimePicker
             granularity="day"
             displayFormat={{ hour24: "MMMM dd, yyyy" }}
@@ -56,7 +59,12 @@ export default function InvoiceDetails({ form }: InvoiceDetailsProps) {
           />
         </div>
       </div>
-      <CurrencySelector form={form} name="details.currency" />
+      <CurrencySelector
+        label={t("currency.label")}
+        placeholder={t("currency.placeholder")}
+        form={form}
+        name="details.currency"
+      />
     </FormFieldWrapper>
   );
 }

@@ -1,6 +1,7 @@
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import FormInput from "@/components/form-input";
 import { InvoiceSchemaType } from "@/utils/schemas";
+import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
 
 interface PaymentInfoProps {
@@ -8,29 +9,28 @@ interface PaymentInfoProps {
 }
 
 export default function PaymentInfo({ form }: PaymentInfoProps) {
+  const t = useTranslations("form.steps.paymentInfo");
+
   return (
-    <FormFieldWrapper
-      title="Payment Information"
-      childrenClassName="md:grid-cols-2"
-    >
+    <FormFieldWrapper title={t("heading")} childrenClassName="md:grid-cols-2">
       <FormInput
         form={form}
         name="details.paymentInformation.bankName"
-        label="Bank Name"
-        placeholder="Bank Name"
+        label={t("bankName")}
+        placeholder={t("bankName")}
       />
       <FormInput
         form={form}
         name="details.paymentInformation.accountName"
-        label="Account Name"
-        placeholder="Account Name"
+        label={t("accountName")}
+        placeholder={t("accountName")}
       />
       <FormInput
         form={form}
         name="details.paymentInformation.accountNumber"
         type="number"
-        label="Account Number"
-        placeholder="Account Number"
+        label={t("accountNumber")}
+        placeholder={t("accountNumber")}
       />
     </FormFieldWrapper>
   );

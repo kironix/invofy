@@ -30,15 +30,15 @@ import { CurrencyType } from "@/types";
 interface CurrencySelectorProps<T extends FieldValues> {
   form: UseFormReturn<T>;
   name: Path<T>;
-  label?: string;
-  placeholder?: string;
+  label: string;
+  placeholder: string;
 }
 
 export default function CurrencySelector<T extends FieldValues>({
   form,
   name,
-  label = "Currency",
-  placeholder = "Select a currency",
+  label,
+  placeholder,
 }: CurrencySelectorProps<T>) {
   const { currencies, isLoading } = useCurrencies();
 
