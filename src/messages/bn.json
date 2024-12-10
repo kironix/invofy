@@ -30,95 +30,95 @@
     "description": "চালান তৈরি করুন",
     "newInvBadge": "নতুন চালান",
     "wizard": {
-    "fromAndTo": {
+      "fromAndTo": {
         "name": "প্রেরক ও প্রাপক",
         "step": "১"
-    },
-    "invoiceDetails": {
+      },
+      "invoiceDetails": {
         "name": "ইনভয়েসের বিবরণ",
         "step": "২"
-    },
-    "lineItems": {
+      },
+      "lineItems": {
         "name": "আইটেমসমূহ",
         "step": "৩"
-    },
-    "paymentInfo": {
+      },
+      "paymentInfo": {
         "name": "পেমেন্ট তথ্য",
         "step": "৪"
-    },
-    "summary": {
+      },
+      "summary": {
         "name": "সারাংশ",
         "step": "৫"
+      },
+      "next": "পরবর্তী",
+      "prev": "পূর্ববর্তী"
     },
-    "next": "পরবর্তী",
-    "prev": "পূর্ববর্তী"
-},
     "steps": {
-        "fromAndTo": {
-            "billFrom": "প্রেরকের ঠিকানা",
-            "billTo": "প্রাপকের ঠিকানা",
-            "name": "নাম",
-            "address": "ঠিকানা",
-            "zipCode": "জিপ কোড",
-            "city": "শহর",
-            "country": "দেশ",
-            "email": "ইমেইল",
-            "phone": "ফোন",
-            "sender": "প্রেরক",
-            "receiver": "প্রাপক"
+      "fromAndTo": {
+        "billFrom": "প্রেরকের ঠিকানা",
+        "billTo": "প্রাপকের ঠিকানা",
+        "name": "নাম",
+        "address": "ঠিকানা",
+        "zipCode": "জিপ কোড",
+        "city": "শহর",
+        "country": "দেশ",
+        "email": "ইমেইল",
+        "phone": "ফোন",
+        "sender": "প্রেরক",
+        "receiver": "প্রাপক"
+      },
+      "invoiceDetails": {
+        "heading": "চালানের বিবরণ",
+        "invoiceLogo": {
+          "label": "চালান লোগো",
+          "placeholder": "ছবি আপলোড করতে ক্লিক করুন"
         },
-        "invoiceDetails": {
-            "heading": "চালানের বিবরণ",
-            "invoiceLogo": {
-                "label": "চালান লোগো",
-                "placeholder": "ছবি আপলোড করতে ক্লিক করুন"
-            },
-            "invoiceNumber": "চালান নম্বর",
-            "issuedDate": "প্রকাশের তারিখ",
-            "dueDate": "নির্ধারিত তারিখ",
-            "currency": {
-                "label": "মুদ্রা",
-                "placeholder": "মুদ্রা নির্বাচন করুন"
-            }
-        },
-        "lineItems": {
-            "heading": "আইটেমসমূহ",
-            "item": "আইটেম",
-            "name": "নাম",
-            "quantity": "পরিমাণ",
-            "rate": "দর",
-            "total": "মোট",
-            "description": "বিবরণ",
-            "addNewItem": "নতুন আইটেম যোগ করুন",
-            "removeItem": "আইটেম মুছুন"
-        },
-        "paymentInfo": {
-            "heading": "পেমেন্ট তথ্য",
-            "bankName": "ব্যাংকের নাম",
-            "accountName": "অ্যাকাউন্টের নাম",
-            "accountNumber": "অ্যাকাউন্ট নম্বর"
-        },
-        "summary": {
-            "heading": "সারাংশ",
-            "signature": {
-                "heading": "স্বাক্ষর",
-                "placeholder": "স্বাক্ষর যোগ করতে ক্লিক করুন",
-                "draw": "আঁকুন",
-                "type": "লিখুন",
-                "upload": "আপলোড করুন",
-                "done": "ঠিক আছে"
-            },
-            "additionalNotes": "অতিরিক্ত নোট",
-            "paymentTerms": "পেমেন্ট শর্তাবলী",
-            "discount": "ছাড়",
-            "tax": "কর",
-            "shipping": "শিপিং",
-            "subTotal": "সাবটোটাল",
-            "totalAmount": "মোট পরিমাণ",
-            "includeTotalInWords": "মোট পরিমাণ শব্দে যোগ করবেন?",
-            "yes": "হ্যাঁ",
-            "no": "না"
+        "invoiceNumber": "চালান নম্বর",
+        "issuedDate": "প্রকাশের তারিখ",
+        "dueDate": "নির্ধারিত তারিখ",
+        "currency": {
+          "label": "মুদ্রা",
+          "placeholder": "মুদ্রা নির্বাচন করুন"
         }
+      },
+      "lineItems": {
+        "heading": "আইটেমসমূহ",
+        "item": "আইটেম",
+        "name": "নাম",
+        "quantity": "পরিমাণ",
+        "rate": "দর",
+        "total": "মোট",
+        "description": "বিবরণ",
+        "addNewItem": "নতুন আইটেম যোগ করুন",
+        "removeItem": "আইটেম মুছুন"
+      },
+      "paymentInfo": {
+        "heading": "পেমেন্ট তথ্য",
+        "bankName": "ব্যাংকের নাম",
+        "accountName": "অ্যাকাউন্টের নাম",
+        "accountNumber": "অ্যাকাউন্ট নম্বর"
+      },
+      "summary": {
+        "heading": "সারাংশ",
+        "signature": {
+          "heading": "স্বাক্ষর",
+          "placeholder": "স্বাক্ষর যোগ করতে ক্লিক করুন",
+          "draw": "আঁকুন",
+          "type": "লিখুন",
+          "upload": "আপলোড করুন",
+          "done": "ঠিক আছে"
+        },
+        "additionalNotes": "অতিরিক্ত নোট",
+        "paymentTerms": "পেমেন্ট শর্তাবলী",
+        "discount": "ছাড়",
+        "tax": "কর",
+        "shipping": "শিপিং",
+        "subTotal": "সাবটোটাল",
+        "totalAmount": "মোট পরিমাণ",
+        "includeTotalInWords": "মোট পরিমাণ শব্দে যোগ করবেন?",
+        "yes": "হ্যাঁ",
+        "no": "না"
+      }
     }
-}
+  }
 }

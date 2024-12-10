@@ -26,99 +26,99 @@
     "name": "Invofy"
   },
   "form": {
-        "title": "Invoice",
-        "description": "Generate Invoice",
-        "newInvBadge": "New Invoice",
-        "wizard": {
-            "fromAndTo": {
-                    "name": "From & To",
-                    "step": "1"
-            },
-            "invoiceDetails": {
-                    "name": "Invoice Details",
-                    "step": "2"
-            },
-            "lineItems": {
-                    "name": "Line Items",
-                    "step": "3"
-            },
-            "paymentInfo": {
-                    "name": "Payment Info",
-                    "step": "4"
-            },
-            "summary": {
-                    "name": "Summary",
-                    "step": "5"
-            },
-            "next": "Next",
-            "prev": "Prev"
+    "title": "Invoice",
+    "description": "Generate Invoice",
+    "newInvBadge": "New Invoice",
+    "wizard": {
+      "fromAndTo": {
+        "name": "From & To",
+        "step": "1"
+      },
+      "invoiceDetails": {
+        "name": "Invoice Details",
+        "step": "2"
+      },
+      "lineItems": {
+        "name": "Line Items",
+        "step": "3"
+      },
+      "paymentInfo": {
+        "name": "Payment Info",
+        "step": "4"
+      },
+      "summary": {
+        "name": "Summary",
+        "step": "5"
+      },
+      "next": "Next",
+      "prev": "Prev"
+    },
+    "steps": {
+      "fromAndTo": {
+        "billFrom": "Bill From",
+        "billTo": "Bill To",
+        "name": "Name",
+        "address": "Address",
+        "zipCode": "Zip",
+        "city": "City",
+        "country": "Country",
+        "email": "Email",
+        "phone": "Phone",
+        "sender": "Sender",
+        "receiver": "Receiver"
+      },
+      "invoiceDetails": {
+        "heading": "Invoice Details",
+        "invoiceLogo": {
+          "label": "Invoice Logo",
+          "placeholder": "Click to upload image"
         },
-        "steps": {
-            "fromAndTo": {
-                "billFrom": "Bill From",
-                "billTo": "Bill To",
-                "name": "Name",
-                "address": "Address",
-                "zipCode": "Zip",
-                "city": "City",
-                "country": "Country",
-                "email": "Email",
-                "phone": "Phone",
-                "sender": "Sender",
-                "receiver": "Receiver"
-            },
-            "invoiceDetails": {
-                "heading": "Invoice Details",
-                "invoiceLogo": {
-                    "label": "Invoice Logo",
-                    "placeholder": "Click to upload image"
-                },
-                "invoiceNumber": "Invoice Number",
-                "issuedDate": "Issue Date",
-                "dueDate": "Due Date",
-                "currency": {
-                    "label": "Currency",
-                    "placeholder": "Select a currency"
-                }
-            },
-            "lineItems": {
-                "heading": "Items",
-                "item": "Item",
-                "name": "Name",
-                "quantity": "Quantity",
-                "rate": "Rate",
-                "total": "Total",
-                "description": "Description",
-                "addNewItem": "Add a new item",
-                "removeItem": "Remove item"
-            },
-            "paymentInfo": {
-                "heading": "Payment Information",
-                "bankName": "Bank Name",
-                "accountName": "Account Name",
-                "accountNumber": "Account Number"
-            },
-            "summary": {
-                "heading": "Summary",
-                "signature": {
-                    "heading": "Signature",
-                    "placeholder": "Click to add signature",
-                    "draw": "Draw",
-                    "type": "Type",
-                    "upload": "Upload",
-                    "done": "Done"
-                },
-                "additionalNotes": "Additional Notes",
-                "paymentTerms": "Payment Terms",
-                "discount": "Discount",
-                "tax": "Tax",
-                "shipping": "Shipping",
-                "subTotal": "Subtotal",
-                "totalAmount": "Total Amount",
-                "includeTotalInWords": "Include Total in Words?",
-                "yes": "Yes",
-                "no": "No"
-            }
+        "invoiceNumber": "Invoice Number",
+        "issuedDate": "Issue Date",
+        "dueDate": "Due Date",
+        "currency": {
+          "label": "Currency",
+          "placeholder": "Select a currency"
         }
+      },
+      "lineItems": {
+        "heading": "Items",
+        "item": "Item",
+        "name": "Name",
+        "quantity": "Quantity",
+        "rate": "Rate",
+        "total": "Total",
+        "description": "Description",
+        "addNewItem": "Add a new item",
+        "removeItem": "Remove item"
+      },
+      "paymentInfo": {
+        "heading": "Payment Information",
+        "bankName": "Bank Name",
+        "accountName": "Account Name",
+        "accountNumber": "Account Number"
+      },
+      "summary": {
+        "heading": "Summary",
+        "signature": {
+          "heading": "Signature",
+          "placeholder": "Click to add signature",
+          "draw": "Draw",
+          "type": "Type",
+          "upload": "Upload",
+          "done": "Done"
+        },
+        "additionalNotes": "Additional Notes",
+        "paymentTerms": "Payment Terms",
+        "discount": "Discount",
+        "tax": "Tax",
+        "shipping": "Shipping",
+        "subTotal": "Subtotal",
+        "totalAmount": "Total Amount",
+        "includeTotalInWords": "Include Total in Words?",
+        "yes": "Yes",
+        "no": "No"
+      }
     }
+  }
 }
