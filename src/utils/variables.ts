@@ -124,8 +124,8 @@ export const FORM_FILL_VALUES = {
   details: {
     invoiceLogo: "",
     invoiceNumber: "INV0001",
-    invoiceDate: "2024-12-10T05:35:59.983Z",
-    dueDate: "2024-12-10T05:35:59.983Z",
+    invoiceDate: new Date().toISOString(),
+    dueDate: new Date().toISOString(),
     items: [
       {
         name: "Product 1",

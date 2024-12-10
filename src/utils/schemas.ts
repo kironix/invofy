@@ -41,7 +41,12 @@ const fieldValidators = {
     }),
 
   // Dates
-  date: z.string(),
+  date: z.string().refine(
+    (value) => {
+      return !isNaN(Date.parse(value));
+    },
+    { message: "Must be a valid date" },
+  ),
 
   // Items
   quantity: z.coerce

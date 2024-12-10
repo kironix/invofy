@@ -39,7 +39,7 @@ export default function FileUpload<T extends FieldValues>({
       <label
         htmlFor={file ? "" : name}
         className={cn(
-          "aspect-video w-full rounded-md border-2 md:w-72",
+          "aspect-video w-full rounded-md border md:w-72",
           file ? "cursor-default" : "cursor-pointer",
         )}
       >

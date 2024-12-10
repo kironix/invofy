@@ -79,25 +79,26 @@ export default function DrawSignature({
             handleColorButtonClick={handleColorButtonClick}
           />
 
-          {signatureData && (
+          <div className="flex items-center gap-2">
+            {signatureData && (
+              <BaseButton
+                size="sm"
+                tooltipLabel="Clear the signature board"
+                variant="destructive"
+                onClick={clearSignature}
+              >
+                <Eraser />
+              </BaseButton>
+            )}
             <BaseButton
-              tooltipLabel="Clear the signature board"
-              variant="outline"
-              className="w-fit gap-2"
-              onClick={clearSignature}
+              size="sm"
+              tooltipLabel="Save changes"
+              disabled={!signatureData}
+              onClick={handleSaveSignature}
             >
-              Erase
-              <Eraser />
+              <Check />
             </BaseButton>
-          )}
-          <BaseButton
-            tooltipLabel="Save changes"
-            disabled={!signatureData}
-            onClick={handleSaveSignature}
-          >
-            {t("done")}
-            <Check />
-          </BaseButton>
+          </div>
         </div>
       </Card>
     </TabsContent>

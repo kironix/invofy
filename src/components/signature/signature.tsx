@@ -140,7 +140,7 @@ export default function SignatureModal({ form }: SignatureModalProps) {
                 style={{
                   width: "300px",
                 }}
-                className="flex h-[155px] flex-col items-center justify-center gap-3 rounded-md border border-black bg-gray-100 hover:border-blue-500 dark:border-white dark:bg-slate-800"
+                className="flex h-[155px] cursor-pointer flex-col items-center justify-center gap-3 rounded-md border"
               >
                 <FileSignature />
                 <Label>{t("steps.summary.signature.placeholder")}</Label>

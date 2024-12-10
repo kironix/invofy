@@ -122,7 +122,7 @@ export default function SignatureContextProvider({
    * @returns {number} Font size that should be used
    */
   const calculateFontSize = (text: string): number => {
-    const initialFontSize = 50;
+    const initialFontSize = 100;
     const canvasWidth = 300;
     let fontSize = initialFontSize;
     const textWidth = text.length * (initialFontSize / 2); // Adjust as needed for font width

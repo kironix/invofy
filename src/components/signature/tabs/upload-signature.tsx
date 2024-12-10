@@ -8,9 +8,10 @@ import BaseButton from "@/components/base-button";
 import { useSignatureContext } from "@/contexts/signature-context";
 
 // Icons
-import { Check, ImagePlus, Trash2 } from "lucide-react";
+import { Check, ImagePlus, Trash } from "lucide-react";
 
 // Types
+import { cn } from "@/lib/utils";
 import { SignatureTabs } from "@/types";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -36,7 +37,10 @@ export default function UploadSignature({
       <div className="flex gap-2">
         <label
           htmlFor={uploadSignatureImg ? "" : "signature-img"}
-          className="aspect-video w-full rounded-md border md:w-72"
+          className={cn(
+            "aspect-video h-60 w-full rounded-md border",
+            uploadSignatureImg ? "cursor-default" : "cursor-pointer",
+          )}
         >
           <p className="flex h-full w-full items-center justify-center text-sm font-medium text-muted-foreground">
             {uploadSignatureImg ? (
@@ -67,23 +71,22 @@ export default function UploadSignature({
         </label>
       </div>
       <div className="flex justify-end gap-2 pt-2">
-        {/* Buttons and operations */}
         {uploadSignatureImg && (
           <BaseButton
+            size="sm"
             tooltipLabel="Remove signature image"
-            variant="outline"
+            variant="destructive"
             onClick={handleRemoveUploadedSignature}
           >
-            Remove
-            <Trash2 />
+            <Trash />
           </BaseButton>
         )}
         <BaseButton
+          size="sm"
           tooltipLabel={t("summary.signature.done")}
           disabled={!uploadSignatureImg}
           onClick={handleSaveSignature}
         >
-          {t("summary.signature.done")}
           <Check />
         </BaseButton>
       </div>

@@ -87,26 +87,26 @@ export default function TypeSignature({
             selectedFont={selectedFont}
             setSelectedFont={setSelectedFont}
           />
-
-          {typedSignature && (
+          <div className="flex items-center gap-2">
+            {typedSignature && (
+              <BaseButton
+                size="sm"
+                tooltipLabel="Clear signature"
+                variant="destructive"
+                onClick={clearTypedSignature}
+              >
+                <Eraser />
+              </BaseButton>
+            )}
             <BaseButton
-              tooltipLabel="Clear signature"
-              variant="outline"
-              onClick={clearTypedSignature}
+              size="sm"
+              tooltipLabel="Save changes"
+              disabled={!typedSignature}
+              onClick={handleSaveSignature}
             >
-              Clear
-              <Eraser />
+              <Check />
             </BaseButton>
-          )}
-
-          <BaseButton
-            tooltipLabel="Save changes"
-            disabled={!typedSignature}
-            onClick={handleSaveSignature}
-          >
-            {t("done")}
-            <Check />
-          </BaseButton>
+          </div>
         </div>
       </Card>
     </TabsContent>
