@@ -27,7 +27,7 @@ export default function Preview({ form }: PreviewProps) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 rounded-md border border-sky-500 p-3">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div>
               <h2 className="font-bold">Bill From:</h2>

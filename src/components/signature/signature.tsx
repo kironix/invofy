@@ -46,10 +46,8 @@ export default function SignatureModal({ form }: SignatureModalProps) {
 
   const t = useTranslations("form");
 
-  // Modal state
   const [open, setOpen] = useState(false);
 
-  // Modal tabs
   const [tab, setTab] = useState<string>(SignatureTabs.DRAW);
 
   const onTabChange = (value: string) => {
@@ -58,15 +56,9 @@ export default function SignatureModal({ form }: SignatureModalProps) {
 
   const signature = form.watch("details.signature.data");
 
-  /**
-   * Function that handles signature save logic for all tabs (draw, type, upload)
-   */
   const handleSaveSignature = () => {
     if (tab == SignatureTabs.DRAW) {
       handleCanvasEnd();
-
-      // This setValue was removed from handleCanvasEnd and put here to prevent
-      // the signature from showing updated drawing every time drawing stops
       form.setValue("details.signature.data", signatureData, {
         shouldDirty: true,
       });
@@ -97,11 +89,8 @@ export default function SignatureModal({ form }: SignatureModalProps) {
     }
   };
 
-  // When opening modal or switching tabs, apply signatureData to the canvas when it's available
-  // Persists the signature
   useEffect(() => {
     if (open && signatureData) {
-      // Access the canvas element and draw the signature
       setTimeout(() => {
         const canvas = signatureRef?.current;
         if (canvas) {
@@ -112,11 +101,13 @@ export default function SignatureModal({ form }: SignatureModalProps) {
   }, [open, tab]);
 
   return (
-    <>
+    <div className="flex">
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger className="flex justify-start">
+        <DialogTrigger>
           <div className="space-y-2 text-start">
-            <Label>{t("steps.summary.signature.heading")}</Label>
+            <p className="text-sm font-medium leading-none">
+              {t("steps.summary.signature.heading")}
+            </p>
             {signature && isDataUrl(signature) ? (
               <img
                 className="rounded-md border border-black bg-white hover:border-blue-500"
@@ -148,10 +139,8 @@ export default function SignatureModal({ form }: SignatureModalProps) {
             )}
           </div>
         </DialogTrigger>
-
         <DialogContent className="select-none">
           <DialogTitle>{t("steps.summary.signature.heading")}</DialogTitle>
-
           <Tabs value={tab} onValueChange={onTabChange}>
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value={SignatureTabs.DRAW}>
@@ -164,18 +153,12 @@ export default function SignatureModal({ form }: SignatureModalProps) {
                 {t("steps.summary.signature.upload")}
               </TabsTrigger>
             </TabsList>
-
-            {/* DRAW */}
             <DrawSignature handleSaveSignature={handleSaveSignature} />
-
-            {/* TYPE */}
             <TypeSignature handleSaveSignature={handleSaveSignature} />
-
-            {/* UPLOAD */}
             <UploadSignature handleSaveSignature={handleSaveSignature} />
           </Tabs>
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   );
 }

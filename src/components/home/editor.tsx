@@ -102,7 +102,7 @@ export default function Editor({ form }: EditorProps) {
             </Button>
           ))}
         </div>
-        <div className="my-8">
+        <div className="mt-8">
           {activeTab.value === "fromAndTo" && <FromTo form={form} />}
           {activeTab.value === "invoiceDetails" && (
             <InvoiceDetails form={form} />

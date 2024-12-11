@@ -8,7 +8,7 @@ export default function Navbar() {
   const t = useTranslations("IndexPage");
 
   return (
-    <div className="sticky top-0 w-full border-b bg-background lg:py-5">
+    <div className="sticky top-0 z-10 w-full border-b bg-background lg:py-5">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between p-4 lg:p-0">
         <Link href="/" className="flex items-center gap-2">
           <Image
