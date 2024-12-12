@@ -5,8 +5,8 @@ import { InvoiceSchema, InvoiceSchemaType } from "@/utils/schemas";
 import { ENV, FORM_DEFAULT_VALUES, FORM_FILL_VALUES } from "@/utils/variables";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, UseFormReturn } from "react-hook-form";
-import Editor from "./editor";
-import Preview from "./preview";
+import Editor from "./editor/editor";
+import Preview from "./preview/preview";
 
 export default function InvoiceGenerator() {
   const form = useForm<InvoiceSchemaType>({

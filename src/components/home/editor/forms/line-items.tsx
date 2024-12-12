@@ -4,6 +4,7 @@ import {
   closestCenter,
   DndContext,
   DragEndEvent,
+  Modifier,
   MouseSensor,
   TouchSensor,
   useSensor,
@@ -59,6 +60,13 @@ export default function LineItems({ form }: LineItemsProps) {
 
   const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
 
+  const restrictToYAxis: Modifier = ({ transform }) => {
+    return {
+      ...transform,
+      x: 0,
+    };
+  };
+
   const handleDragEnd = useCallback(
     async (event: DragEndEvent) => {
       const { active, over } = event;
@@ -80,6 +88,7 @@ export default function LineItems({ form }: LineItemsProps) {
         sensors={sensors}
         collisionDetection={closestCenter}
         onDragEnd={handleDragEnd}
+        modifiers={[restrictToYAxis]}
       >
         <SortableContext items={fields} strategy={verticalListSortingStrategy}>
           {fields.map((field, index) => (

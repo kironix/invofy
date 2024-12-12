@@ -1,9 +1,11 @@
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import FormTextarea from "@/components/form-textarea";
 import Signature from "@/components/signature/signature";
+import { Button } from "@/components/ui/button";
 import { ChargesContextProvider } from "@/contexts/charge-context";
 import SignatureContextProvider from "@/contexts/signature-context";
 import { InvoiceSchemaType } from "@/utils/schemas";
+import { Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
 import Charges from "./charges";
@@ -17,9 +19,23 @@ export default function Summary({ form }: SummaryProps) {
 
   return (
     <FormFieldWrapper title={t("heading")}>
-      <SignatureContextProvider>
-        <Signature form={form} />
-      </SignatureContextProvider>
+      <div className="space-y-2">
+        <SignatureContextProvider>
+          <Signature form={form} />
+        </SignatureContextProvider>
+        {form.watch("details.signature.data") && (
+          <Button
+            type="button"
+            variant="destructive"
+            size="sm"
+            onClick={() => {
+              form.setValue("details.signature.data", "");
+            }}
+          >
+            <Trash /> Remove
+          </Button>
+        )}
+      </div>
       <ChargesContextProvider>
         <Charges form={form} />
       </ChargesContextProvider>

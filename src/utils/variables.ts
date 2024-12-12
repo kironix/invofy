@@ -66,8 +66,8 @@ export const FORM_DEFAULT_VALUES = {
   details: {
     invoiceLogo: "",
     invoiceNumber: "",
-    invoiceDate: "",
-    dueDate: "",
+    invoiceDate: new Date().toISOString(),
+    dueDate: new Date().toISOString(),
     items: [
       {
         name: "",

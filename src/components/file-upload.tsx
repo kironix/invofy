@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ImageMinus, ImagePlus } from "lucide-react";
+import { ImagePlus, Trash } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { FieldValues, Path, PathValue, UseFormReturn } from "react-hook-form";
@@ -85,7 +85,7 @@ export default function FileUpload<T extends FieldValues>({
             form.setValue(name, "" as PathValue<T, Path<T>>);
           }}
         >
-          <ImageMinus size={16} /> Remove
+          <Trash /> Remove
         </Button>
       )}
     </div>
