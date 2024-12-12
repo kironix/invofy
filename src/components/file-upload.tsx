@@ -34,8 +34,8 @@ export default function FileUpload<T extends FieldValues>({
   };
 
   return (
-    <div className="flex flex-col items-start gap-2">
-      <p className="text-sm font-medium leading-none">{label}</p>
+    <div className="flex flex-col items-start gap-4">
+      <div className="text-sm font-medium leading-none">{label}</div>
       <label
         htmlFor={file ? "" : name}
         className={cn(
@@ -43,7 +43,7 @@ export default function FileUpload<T extends FieldValues>({
           file ? "cursor-default" : "cursor-pointer",
         )}
       >
-        <p className="flex h-full w-full items-center justify-center text-sm font-medium text-muted-foreground">
+        <div className="flex h-full w-full items-center justify-center text-sm font-medium text-muted-foreground">
           {file ? (
             <Image
               src={URL.createObjectURL(file)}
@@ -58,7 +58,7 @@ export default function FileUpload<T extends FieldValues>({
               <span className="truncate text-center">{placeholder}</span>
             </p>
           )}
-        </p>
+        </div>
         <input
           type="file"
           accept="image/*"

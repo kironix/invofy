@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { InvoiceSchemaType } from "@/utils/schemas";
+import { format } from "date-fns";
 import { FileInput, FileOutput, FilePlus2, Upload } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
 
@@ -16,7 +17,7 @@ interface PreviewProps {
 }
 
 export default function Preview({ form }: PreviewProps) {
-  const watch = form.watch();
+  const { sender, receiver, details } = form.watch();
 
   return (
     <Card className="h-fit">
@@ -33,14 +34,14 @@ export default function Preview({ form }: PreviewProps) {
               <h2 className="font-bold">Bill From:</h2>
               <div className="grid gap-4 pt-5">
                 <div>
-                  <p className="font-bold">{watch.sender.name}</p>
-                  <p>{watch.sender.address}</p>
+                  <p className="font-bold">{sender.name}</p>
+                  <p>{sender.address}</p>
                   <p>
-                    {watch.sender.zipCode} {watch.sender.city}
+                    {sender.zipCode} {sender.city}
                   </p>
-                  <p>{watch.sender.country}</p>
-                  <p>{watch.sender.email}</p>
-                  <p>{watch.sender.phone}</p>
+                  <p>{sender.country}</p>
+                  <p>{sender.email}</p>
+                  <p>{sender.phone}</p>
                 </div>
               </div>
             </div>
@@ -48,14 +49,14 @@ export default function Preview({ form }: PreviewProps) {
               <h2 className="font-bold">Bill To:</h2>
               <div className="grid gap-4 pt-5">
                 <div>
-                  <p className="font-bold">{watch.sender.name}</p>
-                  <p>{watch.sender.address}</p>
+                  <p className="font-bold">{sender.name}</p>
+                  <p>{sender.address}</p>
                   <p>
-                    {watch.sender.zipCode} {watch.sender.city}
+                    {sender.zipCode} {sender.city}
                   </p>
-                  <p>{watch.sender.country}</p>
-                  <p>{watch.sender.email}</p>
-                  <p>{watch.sender.phone}</p>
+                  <p>{sender.country}</p>
+                  <p>{sender.email}</p>
+                  <p>{sender.phone}</p>
                 </div>
               </div>
             </div>
@@ -66,15 +67,15 @@ export default function Preview({ form }: PreviewProps) {
               <div>
                 <p>
                   <span className="font-bold">Invoice Number:</span>{" "}
-                  {watch.details.invoiceNumber}
+                  {details.invoiceNumber}
                 </p>
                 <p>
                   <span className="font-bold">Invoice Date:</span>{" "}
-                  {watch.details.invoiceDate}
+                  {format(details.invoiceDate, "PPP")}
                 </p>
                 <p>
                   <span className="font-bold">Due Date:</span>{" "}
-                  {watch.details.dueDate}
+                  {format(details.dueDate, "PPP")}
                 </p>
               </div>
             </div>

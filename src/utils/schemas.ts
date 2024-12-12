@@ -41,12 +41,7 @@ const fieldValidators = {
     }),
 
   // Dates
-  date: z.string().refine(
-    (value) => {
-      return !isNaN(Date.parse(value));
-    },
-    { message: "Must be a valid date" },
-  ),
+  date: z.string(),
 
   // Items
   quantity: z.coerce
@@ -155,7 +150,6 @@ const InvoiceDetailsSchema = z.object({
   paymentTerms: fieldValidators.stringMin1,
   signature: SignatureSchema.optional(),
   updatedAt: fieldValidators.stringOptional,
-  pdfTemplate: z.number(),
 });
 
 export const InvoiceSchema = z.object({

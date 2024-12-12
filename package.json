@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,json,css}\"",
-    "upgrade": "bunx --bun ncu -u && bun install",
+    "upgrade": "bunx --bun ncu -x react-day-picker -u && bun install",
     "push": "git add . && git commit -m \"chore: update\" && git push"
   },
   "dependencies": {
@@ -19,6 +19,7 @@
     "@radix-ui/react-dialog": "^1.1.2",
     "@radix-ui/react-label": "^2.1.0",
     "@radix-ui/react-popover": "^1.1.2",
+    "@radix-ui/react-scroll-area": "^1.2.1",
     "@radix-ui/react-select": "^2.1.2",
     "@radix-ui/react-slot": "^1.1.0",
     "@radix-ui/react-switch": "^1.1.1",
@@ -35,7 +36,7 @@
     "nextjs-toploader": "^3.7.15",
     "number-to-words": "^1.2.4",
     "react": "^19.0.0",
-    "react-day-picker": "9.4.2",
+    "react-day-picker": "^8.8.2",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.54.0",
     "react-signature-canvas": "^1.0.6",
