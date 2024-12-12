@@ -4,14 +4,14 @@ import Signature from "@/components/signature/signature";
 import { Button } from "@/components/ui/button";
 import { ChargesContextProvider } from "@/contexts/charge-context";
 import SignatureContextProvider from "@/contexts/signature-context";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType } from "@/types";
 import { Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
 import Charges from "./charges";
 
 interface SummaryProps {
-  form: UseFormReturn<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
 }
 
 export default function Summary({ form }: SummaryProps) {

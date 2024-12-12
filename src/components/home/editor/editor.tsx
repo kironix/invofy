@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType } from "@/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -21,7 +21,7 @@ import PaymentInfo from "./forms/payment-info";
 import Summary from "./forms/summary";
 
 interface EditorProps {
-  form: UseFormReturn<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
 }
 
 export default function Editor({ form }: EditorProps) {

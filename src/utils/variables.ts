@@ -1,5 +1,5 @@
 // Types
-import { SignatureColor, SignatureFont } from "@/types";
+import { SignatureColor, SignatureFont, TemplateType } from "@/types";
 
 /**
  * Environment variables
@@ -40,6 +40,21 @@ export const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   month: "long",
   day: "numeric",
 };
+
+export const templates: TemplateType[] = [
+  {
+    value: "invoice01",
+    label: "Invoice 01",
+    description:
+      "In this template, invoice number will be displayed at the right side and sender details will be displayed at the left side.",
+  },
+  {
+    value: "invoice02",
+    label: "Invoice 02",
+    description:
+      "In this template, invoice number will be displayed at the left side and sender details will be displayed at the below of the invoice number.",
+  },
+];
 
 /**
  * Form defaults
@@ -100,6 +115,7 @@ export const FORM_DEFAULT_VALUES = {
     additionalNotes: "",
     paymentTerms: "",
     totalAmountInWords: "",
+    templateName: templates[0].value,
   },
 };
 
@@ -182,5 +198,6 @@ export const FORM_FILL_VALUES = {
     subTotal: "850",
     totalAmount: "850",
     totalAmountInWords: "Eight Hundred Fifty",
+    templateName: templates[0].value,
   },
 };

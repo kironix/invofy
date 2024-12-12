@@ -5,8 +5,7 @@ import FormInput from "@/components/form-input";
 import FormTextarea from "@/components/form-textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ItemType, NameType } from "@/types";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType, ItemType, NameType } from "@/types";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { ChevronDown, ChevronUp, GripVertical, Trash2 } from "lucide-react";
@@ -20,8 +19,8 @@ import {
 } from "react-hook-form";
 
 type SingleItemProps = {
-  form: UseFormReturn<InvoiceSchemaType>;
-  name: Path<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
+  name: Path<InvoiceType>;
   index: number;
   fields: ItemType[];
   field: FieldArrayWithId<ItemType>;
@@ -43,22 +42,22 @@ export default function SingleItem({
   const t = useTranslations("form");
 
   const itemName = useWatch({
-    name: `${name}[${index}].name` as Path<InvoiceSchemaType>,
+    name: `${name}[${index}].name` as Path<InvoiceType>,
     control: form.control,
   });
 
   const rate = useWatch({
-    name: `${name}[${index}].unitPrice` as Path<InvoiceSchemaType>,
+    name: `${name}[${index}].unitPrice` as Path<InvoiceType>,
     control: form.control,
   });
 
   const quantity = useWatch({
-    name: `${name}[${index}].quantity` as Path<InvoiceSchemaType>,
+    name: `${name}[${index}].quantity` as Path<InvoiceType>,
     control: form.control,
   });
 
   const total = useWatch({
-    name: `${name}[${index}].total` as Path<InvoiceSchemaType>,
+    name: `${name}[${index}].total` as Path<InvoiceType>,
     control: form.control,
   });
 
@@ -71,7 +70,7 @@ export default function SingleItem({
     if (rate != undefined && quantity != undefined) {
       const calculatedTotal = (Number(rate) * Number(quantity))?.toFixed(2);
       form.setValue(
-        `${name}[${index}].total` as Path<InvoiceSchemaType>,
+        `${name}[${index}].total` as Path<InvoiceType>,
         calculatedTotal,
       );
     }
@@ -145,14 +144,14 @@ export default function SingleItem({
       >
         <FormInput
           form={form}
-          name={`${name}[${index}].name` as Path<InvoiceSchemaType>}
+          name={`${name}[${index}].name` as Path<InvoiceType>}
           label={t("steps.lineItems.name")}
           placeholder="Item name"
         />
 
         <FormInput
           form={form}
-          name={`${name}[${index}].quantity` as Path<InvoiceSchemaType>}
+          name={`${name}[${index}].quantity` as Path<InvoiceType>}
           type="number"
           label={t("steps.lineItems.quantity")}
           placeholder={t("steps.lineItems.quantity")}
@@ -160,7 +159,7 @@ export default function SingleItem({
 
         <FormInput
           form={form}
-          name={`${name}[${index}].unitPrice` as Path<InvoiceSchemaType>}
+          name={`${name}[${index}].unitPrice` as Path<InvoiceType>}
           type="number"
           label={t("steps.lineItems.rate")}
           placeholder={t("steps.lineItems.rate")}
@@ -181,7 +180,7 @@ export default function SingleItem({
       </div>
       <FormTextarea
         form={form}
-        name={`${name}[${index}].description` as Path<InvoiceSchemaType>}
+        name={`${name}[${index}].description` as Path<InvoiceType>}
         label={t("steps.lineItems.description")}
         placeholder="Item description"
         className="max-h-48 min-h-36"

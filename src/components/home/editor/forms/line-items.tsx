@@ -1,5 +1,5 @@
 import BaseButton from "@/components/base-button";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType } from "@/types";
 import {
   closestCenter,
   DndContext,
@@ -21,7 +21,7 @@ import { useFieldArray, UseFormReturn } from "react-hook-form";
 import SingleItem from "./single-item";
 
 interface LineItemsProps {
-  form: UseFormReturn<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
 }
 
 export default function LineItems({ form }: LineItemsProps) {

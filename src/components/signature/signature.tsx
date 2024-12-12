@@ -22,8 +22,7 @@ import { FileSignature } from "lucide-react";
 import { isDataUrl } from "@/utils/helpers";
 
 // Types
-import { SignatureTabs } from "@/types";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType, SignatureTabs } from "@/types";
 import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
 import DrawSignature from "./tabs/draw-signature";
@@ -31,7 +30,7 @@ import TypeSignature from "./tabs/type-signature";
 import UploadSignature from "./tabs/upload-signature";
 
 interface SignatureModalProps {
-  form: UseFormReturn<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
 }
 
 export default function SignatureModal({ form }: SignatureModalProps) {
@@ -104,7 +103,7 @@ export default function SignatureModal({ form }: SignatureModalProps) {
     <div className="flex">
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger>
-          <div className="space-y-2 text-start">
+          <div className="space-y-4 text-start">
             <p className="text-sm font-medium leading-none">
               {t("steps.summary.signature.heading")}
             </p>

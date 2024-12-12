@@ -3,12 +3,13 @@ import DatePickerFormField from "@/components/date-time-picker";
 import FileUpload from "@/components/file-upload";
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import FormInput from "@/components/form-input";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType } from "@/types";
 import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
+import InvoiceTemplateSelector from "./invoice-template-selector";
 
 interface InvoiceDetailsProps {
-  form: UseFormReturn<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
 }
 
 export default function InvoiceDetails({ form }: InvoiceDetailsProps) {
@@ -48,6 +49,7 @@ export default function InvoiceDetails({ form }: InvoiceDetailsProps) {
         form={form}
         name="details.currency"
       />
+      <InvoiceTemplateSelector form={form} />
     </FormFieldWrapper>
   );
 }

@@ -7,13 +7,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType } from "@/types";
 import { FileInput, FileOutput, FilePlus2, Upload } from "lucide-react";
 import { UseFormReturn } from "react-hook-form";
 import InvoiceTemplate from "./invoice-template";
 
 interface PreviewProps {
-  form: UseFormReturn<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
 }
 
 export default function Preview({ form }: PreviewProps) {

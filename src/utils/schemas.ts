@@ -2,6 +2,7 @@ import { z } from "zod";
 
 // Helpers
 import { formatNumberWithCommas } from "@/utils/helpers";
+import { templates } from "./variables";
 
 // Variables
 
@@ -42,6 +43,14 @@ const fieldValidators = {
 
   // Dates
   date: z.string(),
+
+  // templateName
+  templateName: z.string().refine(
+    (value) => {
+      return templates.some((template) => template.value === value);
+    },
+    { message: "Invalid template name" },
+  ),
 
   // Items
   quantity: z.coerce
@@ -149,6 +158,7 @@ const InvoiceDetailsSchema = z.object({
   additionalNotes: fieldValidators.stringOptional,
   paymentTerms: fieldValidators.stringMin1,
   signature: SignatureSchema.optional(),
+  templateName: fieldValidators.templateName,
   updatedAt: fieldValidators.stringOptional,
 });
 
@@ -157,4 +167,3 @@ export const InvoiceSchema = z.object({
   receiver: InvoiceReceiverSchema,
   details: InvoiceDetailsSchema,
 });
-export type InvoiceSchemaType = z.infer<typeof InvoiceSchema>;

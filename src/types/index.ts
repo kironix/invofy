@@ -23,6 +23,12 @@ export type CurrencyDetails = {
   afterDecimal: string | null;
 };
 
+export type TemplateType = {
+  value: string;
+  label: string;
+  description: string;
+};
+
 // Signature types
 export type SignatureColor = {
   name: string;

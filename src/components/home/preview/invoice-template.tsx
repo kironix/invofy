@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { InvoiceType } from "@/types";
 import { formatNumberWithCommas, isDataUrl } from "@/utils/helpers";
+import { templates } from "@/utils/variables";
 import { format } from "date-fns";
 import { CircleAlert } from "lucide-react";
 import React from "react";
@@ -35,13 +36,33 @@ function areAllFieldsFilled(values: any, skipFields: string[] = []): boolean {
   return !!values;
 }
 
-export default function InvoiceTemplate({ data }: { data: InvoiceType }) {
+interface InvoiceTemplateProps {
+  data: InvoiceType;
+}
+
+export default function InvoiceTemplate({ data }: InvoiceTemplateProps) {
   const { sender, receiver, details } = data;
 
   return areAllFieldsFilled(data, skipFields) ? (
     <InvoiceLayout data={data}>
       <div className="flex justify-between">
         <div>
+          <h2
+            className={cn(
+              "text-2xl font-semibold text-gray-800 md:text-3xl",
+              details.templateName === templates[0].value ? "hidden" : "",
+            )}
+          >
+            # Invoice
+          </h2>
+          <span
+            className={cn(
+              "mt-1 block text-gray-500",
+              details.templateName === templates[0].value ? "hidden" : "",
+            )}
+          >
+            {details.invoiceNumber}
+          </span>
           {details.invoiceLogo && (
             <img
               src={details.invoiceLogo}
@@ -55,10 +76,20 @@ export default function InvoiceTemplate({ data }: { data: InvoiceType }) {
           </h1>
         </div>
         <div className="text-right">
-          <h2 className="text-2xl font-semibold text-gray-800 md:text-3xl">
+          <h2
+            className={cn(
+              "text-2xl font-semibold text-gray-800 md:text-3xl",
+              details.templateName === templates[0].value ? "" : "hidden",
+            )}
+          >
             Invoice #
           </h2>
-          <span className="mt-1 block text-gray-500">
+          <span
+            className={cn(
+              "mt-1 block text-gray-500",
+              details.templateName === templates[0].value ? "" : "hidden",
+            )}
+          >
             {details.invoiceNumber}
           </span>
           <address className="mt-4 not-italic text-gray-800">
@@ -172,7 +203,14 @@ export default function InvoiceTemplate({ data }: { data: InvoiceType }) {
       </div>
 
       <div className="mt-2 flex sm:justify-end">
-        <div className="space-y-2 sm:text-right">
+        <div
+          className={cn(
+            "space-y-2 sm:text-right",
+            details.templateName === templates[0].value
+              ? ""
+              : "w-full max-w-2xl",
+          )}
+        >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-1 sm:gap-2">
             <dl className="grid gap-x-3 sm:grid-cols-5">
               <dt className="col-span-3 font-semibold text-gray-800">

@@ -1,11 +1,11 @@
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import FormInput from "@/components/form-input";
-import { InvoiceSchemaType } from "@/utils/schemas";
+import { InvoiceType } from "@/types";
 import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
 
 interface FromToProps {
-  form: UseFormReturn<InvoiceSchemaType>;
+  form: UseFormReturn<InvoiceType>;
 }
 
 export default function FromTo({ form }: FromToProps) {
