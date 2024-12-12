@@ -37,29 +37,24 @@ export async function generatePdfService(req: NextRequest) {
         ENV === "production"
           ? await chromium.executablePath(CHROMIUM_EXECUTABLE_PATH)
           : undefined,
-      ignoreHTTPSErrors: true,
+      headless: "shell",
     });
 
     const page = await browser.newPage();
-    console.log("Browser launched and page opened");
 
     // Set HTML content
     await page.setContent(htmlTemplate, { waitUntil: "networkidle0" });
-    console.log("HTML content set");
 
     // Add Tailwind CSS
     await page.addStyleTag({ url: TAILWIND_CDN });
-    console.log("Tailwind CSS added");
 
     // Generate PDF
     const pdf = await page.pdf({
       format: "a4",
       printBackground: true,
     });
-    console.log("PDF generated");
 
     await browser.close();
-    console.log("Browser closed");
 
     // Return PDF as response
     return new NextResponse(pdf, {

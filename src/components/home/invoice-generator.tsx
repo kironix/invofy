@@ -11,7 +11,7 @@ import {
   GENERATE_PDF_API,
 } from "@/utils/variables";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
 import Editor from "./editor/editor";
 import Preview from "./preview/preview";
@@ -38,14 +38,6 @@ export default function InvoiceGenerator() {
       const result = await response.blob();
       setInvoicePdf(result);
 
-      const pdfUrl = window.URL.createObjectURL(result);
-      window.open(pdfUrl, "_blank");
-
-      console.log({
-        result,
-        pdfUrl,
-      });
-
       if (result.size > 0) {
         toast({
           variant: "default",
@@ -65,13 +57,6 @@ export default function InvoiceGenerator() {
     generatePdf(values);
   };
 
-  const pdfUrl = useMemo(() => {
-    if (!invoicePdf) {
-      return null;
-    }
-    return window.URL.createObjectURL(invoicePdf);
-  }, [invoicePdf]);
-
   return (
     <Form {...form}>
       <form
@@ -79,7 +64,12 @@ export default function InvoiceGenerator() {
         className="grid grid-cols-1 gap-5 py-10 lg:grid-cols-2"
       >
         <Editor form={form} />
-        <Preview form={form} invoicePdfLoading={invoicePdfLoading} />
+        <Preview
+          form={form}
+          invoicePdf={invoicePdf}
+          setInvoicePdf={setInvoicePdf}
+          invoicePdfLoading={invoicePdfLoading}
+        />
       </form>
     </Form>
   );
