@@ -162,6 +162,18 @@ const isValidEmail = (email: string): boolean => {
  */
 const isDataUrl = (str: string): boolean => str.startsWith("data:");
 
+const getInvoiceTemplate = async () => {
+  try {
+    const module = await import(`@/components/home/preview/invoice-template`);
+    return module.default;
+  } catch (err) {
+    console.error(`Error importing template: ${err}`);
+
+    // Provide a default template
+    return null;
+  }
+};
+
 /**
  * Convert a file to a buffer. Used for sending invoice as email attachment.
  * @param {File} file - The file to convert to a buffer.
@@ -182,6 +194,7 @@ export {
   flattenObject,
   formatNumberWithCommas,
   formatPriceToString,
+  getInvoiceTemplate,
   isDataUrl,
   isValidEmail,
 };

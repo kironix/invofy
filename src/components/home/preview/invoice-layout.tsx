@@ -38,11 +38,11 @@ export default function InvoiceLayout({ data, children }: InvoiceLayoutProps) {
   return (
     <>
       {head}
-      <section style={{ fontFamily: "Outfit, sans-serif" }}>
+      <div style={{ fontFamily: "Outfit, sans-serif" }}>
         <div className="flex min-h-[60rem] flex-col rounded-xl bg-white p-4 sm:p-10">
           {children}
         </div>
-      </section>
+      </div>
     </>
   );
 }
