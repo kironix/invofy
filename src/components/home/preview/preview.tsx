@@ -87,7 +87,12 @@ export default function Preview({
       </CardHeader>
       <CardContent>
         {pdfUrl && (
-          <BaseButton variant={"ghost"} size="sm" onClick={removeFinalPdf}>
+          <BaseButton
+            variant={"ghost"}
+            size="sm"
+            onClick={removeFinalPdf}
+            className="mb-3"
+          >
             <MoveLeft className="h-5 w-5" />
             Back to Live Preview
           </BaseButton>
