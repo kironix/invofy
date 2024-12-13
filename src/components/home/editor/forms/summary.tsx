@@ -1,7 +1,7 @@
+import BaseButton from "@/components/base-button";
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import FormTextarea from "@/components/form-textarea";
 import Signature from "@/components/signature/signature";
-import { Button } from "@/components/ui/button";
 import { ChargesContextProvider } from "@/contexts/charge-context";
 import SignatureContextProvider from "@/contexts/signature-context";
 import { InvoiceType } from "@/types";
@@ -24,8 +24,9 @@ export default function Summary({ form }: SummaryProps) {
           <Signature form={form} />
         </SignatureContextProvider>
         {form.watch("details.signature.data") && (
-          <Button
+          <BaseButton
             type="button"
+            tooltipLabel="Remove signature"
             variant="destructive"
             size="sm"
             onClick={() => {
@@ -33,7 +34,7 @@ export default function Summary({ form }: SummaryProps) {
             }}
           >
             <Trash /> Remove
-          </Button>
+          </BaseButton>
         )}
       </div>
       <ChargesContextProvider>

@@ -1,3 +1,5 @@
+"use server";
+
 import { InvoiceType } from "@/types";
 import { getInvoiceTemplate } from "@/utils/helpers";
 import { CHROMIUM_EXECUTABLE_PATH, ENV, TAILWIND_CDN } from "@/utils/variables";
@@ -20,7 +22,6 @@ export async function generatePdfService(req: NextRequest) {
       });
     }
 
-    // Render HTML from React component
     const htmlTemplate = ReactDOMServer.renderToStaticMarkup(
       InvoiceTemplate({ data: body }),
     );
@@ -42,13 +43,10 @@ export async function generatePdfService(req: NextRequest) {
 
     const page = await browser.newPage();
 
-    // Set HTML content
     await page.setContent(htmlTemplate, { waitUntil: "networkidle0" });
 
-    // Add Tailwind CSS
     await page.addStyleTag({ url: TAILWIND_CDN });
 
-    // Generate PDF
     const pdf = await page.pdf({
       format: "a4",
       printBackground: true,
@@ -56,7 +54,6 @@ export async function generatePdfService(req: NextRequest) {
 
     await browser.close();
 
-    // Return PDF as response
     return new NextResponse(pdf, {
       headers: {
         "Content-Type": "application/pdf",
@@ -65,7 +62,6 @@ export async function generatePdfService(req: NextRequest) {
     });
   } catch (error: any) {
     console.error("Error generating PDF:", error);
-
     return new NextResponse(`Error generating PDF: ${error.message}`, {
       status: 500,
     });

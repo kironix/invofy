@@ -54,12 +54,6 @@ export const SIGNATURE_FONTS: SignatureFont[] = [
   },
 ];
 
-export const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-};
-
 export const templates: TemplateType[] = [
   {
     value: "invoice01",

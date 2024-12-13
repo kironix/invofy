@@ -123,7 +123,7 @@ export default function InvoiceTemplate({ data }: InvoiceTemplateProps) {
                 Invoice date:
               </dt>
               <dd className="col-span-3 text-gray-500">
-                {format(details.invoiceDate, "MMM dd, yyyy")}
+                {format(details.invoiceDate, "PPP")}
               </dd>
             </dl>
             <dl className="grid gap-x-3 sm:grid-cols-6">
@@ -131,7 +131,7 @@ export default function InvoiceTemplate({ data }: InvoiceTemplateProps) {
                 Due date:
               </dt>
               <dd className="col-span-3 text-gray-500">
-                {format(details.dueDate, "MMM dd, yyyy")}
+                {format(details.dueDate, "PPP")}
               </dd>
             </dl>
           </div>

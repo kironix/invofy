@@ -90,9 +90,7 @@ export default function SingleItem({
     transform: CSS.Transform.toString(transform),
   };
 
-  const boxDragClasses = isDragging
-    ? "border bg-muted border-sky-600 z-10"
-    : "border";
+  const boxDragClasses = isDragging ? "bg-secondary border-sky-600 z-10" : "";
 
   const gripDragClasses = isDragging
     ? "opacity-0 group-hover:opacity-100 transition-opacity cursor-grabbing"
@@ -102,11 +100,11 @@ export default function SingleItem({
     <div
       style={style}
       {...attributes}
-      className={`${boxDragClasses} group my-2 flex cursor-default flex-col gap-y-5 rounded-xl p-3`}
+      className={`${boxDragClasses} group my-2 flex cursor-default flex-col gap-y-5 rounded-xl border p-3`}
     >
-      <div className="flex flex-wrap justify-between">
+      <div className="flex items-center justify-between">
         {itemName != "" ? (
-          <p className="font-medium">
+          <p className="w-2/3 truncate font-medium md:w-3/4">
             #{index + 1} - {itemName as NameType}
           </p>
         ) : (
@@ -139,7 +137,7 @@ export default function SingleItem({
         </div>
       </div>
       <div
-        className="flex flex-wrap justify-between gap-x-2 gap-y-5"
+        className="flex w-full flex-wrap justify-between gap-x-2 gap-y-5"
         key={index}
       >
         <FormInput

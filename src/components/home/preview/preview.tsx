@@ -1,5 +1,4 @@
 import BaseButton from "@/components/base-button";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -8,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { InvoiceType } from "@/types";
 import { ENV } from "@/utils/variables";
@@ -39,6 +39,7 @@ export default function Preview({
   invoicePdf,
   setInvoicePdf,
 }: PreviewProps) {
+  const isMobile = useIsMobile();
   const watch = form.watch();
 
   const pdfUrl = useMemo(() => {
@@ -82,30 +83,49 @@ export default function Preview({
       <CardHeader>
         <CardTitle>{pdfUrl ? "Final Invoice" : "Preview"}</CardTitle>
         <CardDescription>
-          This is how your invoice will look like
+          {pdfUrl
+            ? "This is how your final invoice looks like"
+            : "This is how your invoice will look like"}
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className={cn(pdfUrl && !isMobile ? "" : "p-0")}>
         {pdfUrl && (
           <BaseButton
-            variant={"ghost"}
+            variant={"link"}
+            tooltipLabel="Back to live preview"
             size="sm"
             onClick={removeFinalPdf}
-            className="mb-3"
+            className={cn("mb-3", pdfUrl && !isMobile ? "" : "p-6")}
           >
             <MoveLeft className="h-5 w-5" />
             Back to Live Preview
           </BaseButton>
         )}
-        <div className={cn("my-1 rounded-xl", pdfUrl ? "" : "border")}>
+        <div
+          className={cn("my-1 rounded-xl", pdfUrl && !isMobile ? "border" : "")}
+        >
           {pdfUrl ? (
-            <FinalPdf pdfUrl={pdfUrl} />
+            <>
+              {isMobile ? (
+                <div className="flex min-h-[25rem] flex-col items-center justify-center gap-4 text-balance text-center">
+                  <h2 className="font-bold text-destructive">
+                    Generated PDF Preview is not available on mobile devices due
+                    to browser restrictions..! 📱
+                  </h2>
+                  <p className="text-sm">
+                    But you can download the PDF and view it on your device 📄
+                  </p>
+                </div>
+              ) : (
+                <FinalPdf pdfUrl={pdfUrl} />
+              )}
+            </>
           ) : (
             <InvoiceTemplate data={watch} />
           )}
         </div>
       </CardContent>
-      <CardFooter className="flex items-center justify-center">
+      <CardFooter className="flex w-full flex-col gap-6">
         <div className="flex flex-wrap items-center justify-center gap-3">
           {pdfUrl ? (
             <>
@@ -132,6 +152,7 @@ export default function Preview({
                 onClick={printPdf}
                 size="sm"
                 variant={"outline"}
+                className={cn(isMobile && "hidden")}
               >
                 <Printer className="h-5 w-5" />
                 Print
@@ -139,27 +160,51 @@ export default function Preview({
             </>
           ) : (
             <>
-              <Button variant="outline" type="button">
+              <BaseButton
+                tooltipLabel="Load Invoice from file"
+                variant="outline"
+                type="button"
+              >
                 <FileInput /> Load Invoice
-              </Button>
-              <Button variant="outline" type="button">
+              </BaseButton>
+              <BaseButton
+                tooltipLabel="Export Invoice to file"
+                variant="outline"
+                type="button"
+              >
                 <Upload /> Export Invoice
-              </Button>
+              </BaseButton>
               {ENV === "production" && (
-                <Button
+                <BaseButton
                   variant="outline"
+                  tooltipLabel="New Invoice (Clear all fields)"
                   type="reset"
                   onClick={() => form.reset()}
                 >
                   <FilePlus2 /> New Invoice
-                </Button>
+                </BaseButton>
               )}
-              <Button type="submit" isLoading={invoicePdfLoading}>
+              <BaseButton
+                type="submit"
+                loading={invoicePdfLoading}
+                loadingText="Generating PDF..."
+                tooltipLabel="Generate PDF from invoice"
+              >
                 <FileOutput /> Generate PDF
-              </Button>
+              </BaseButton>
             </>
           )}
         </div>
+        {pdfUrl && (
+          <div className="text-left">
+            <p className="text-xs text-muted-foreground">
+              * PDF will be removed once you refresh the page
+            </p>
+            <p className="text-xs text-muted-foreground">
+              * If PDF is not generated, please try again or check your internet
+            </p>
+          </div>
+        )}
       </CardFooter>
     </Card>
   );

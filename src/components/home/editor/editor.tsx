@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import BaseButton from "@/components/base-button";
 import {
   Card,
   CardContent,
@@ -91,15 +91,16 @@ export default function Editor({ form }: EditorProps) {
       <CardContent>
         <div className="flex flex-wrap items-center gap-2">
           {tabs.map((tab) => (
-            <Button
+            <BaseButton
               key={tab.value}
+              tooltipLabel={`Go to ${tab.label}`}
               type="button"
               variant={activeTab.value === tab.value ? "default" : "outline"}
               size="sm"
               onClick={() => setActiveTab(tab)}
             >
               {tab.step}. {tab.label}
-            </Button>
+            </BaseButton>
           ))}
         </div>
         <div className="mt-8">
@@ -113,8 +114,9 @@ export default function Editor({ form }: EditorProps) {
         </div>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
-        <Button
+        <BaseButton
           type="button"
+          tooltipLabel="Previous tab"
           size="sm"
           onClick={handlePreviousTab}
           disabled={
@@ -122,9 +124,10 @@ export default function Editor({ form }: EditorProps) {
           }
         >
           <ChevronLeft /> {t("wizard.prev")}
-        </Button>
-        <Button
+        </BaseButton>
+        <BaseButton
           type="button"
+          tooltipLabel="Next tab"
           size="sm"
           onClick={handleNextTab}
           disabled={
@@ -133,7 +136,7 @@ export default function Editor({ form }: EditorProps) {
           }
         >
           {t("wizard.next")} <ChevronRight />
-        </Button>
+        </BaseButton>
       </CardFooter>
     </Card>
   );

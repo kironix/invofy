@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ImagePlus, Trash } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { FieldValues, Path, PathValue, UseFormReturn } from "react-hook-form";
+import BaseButton from "./base-button";
 
 interface FileUploadProps<T extends FieldValues> {
   form: UseFormReturn<T>;
@@ -76,8 +76,9 @@ export default function FileUpload<T extends FieldValues>({
         />
       </label>
       {file && (
-        <Button
+        <BaseButton
           type="button"
+          tooltipLabel="Remove file"
           variant="destructive"
           size="sm"
           onClick={() => {
@@ -86,7 +87,7 @@ export default function FileUpload<T extends FieldValues>({
           }}
         >
           <Trash /> Remove
-        </Button>
+        </BaseButton>
       )}
     </div>
   );

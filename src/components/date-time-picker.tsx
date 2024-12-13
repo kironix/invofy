@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
   FormControl,
@@ -19,6 +18,7 @@ import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useState } from "react";
 import { FieldValues, Path, UseFormReturn } from "react-hook-form";
+import BaseButton from "./base-button";
 
 interface DatePickerFormFieldProps<T extends FieldValues> {
   form: UseFormReturn<T>;
@@ -43,8 +43,9 @@ export default function DatePickerFormField<T extends FieldValues>({
           <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
             <PopoverTrigger asChild>
               <FormControl>
-                <Button
+                <BaseButton
                   variant={"outline"}
+                  tooltipLabel="Pick a date"
                   className={cn(
                     "flex w-full justify-start",
                     !field.value && "text-muted-foreground",
@@ -56,7 +57,7 @@ export default function DatePickerFormField<T extends FieldValues>({
                   ) : (
                     <span>Pick a date</span>
                   )}
-                </Button>
+                </BaseButton>
               </FormControl>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">

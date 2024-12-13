@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import BaseButton from "@/components/base-button";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
@@ -21,9 +21,9 @@ export default function Error({ error, reset }: Props) {
       {t.rich("description", {
         p: (chunks) => <p className="text-balance text-center">{chunks}</p>,
         retry: (chunks) => (
-          <Button variant="rainbow" onClick={reset} type="button">
+          <BaseButton variant="rainbow" onClick={reset} type="button">
             {chunks}
-          </Button>
+          </BaseButton>
         ),
       })}
     </div>
