@@ -1,18 +1,7 @@
-// ShadCn
-import { TabsContent } from "@/components/ui/tabs";
-
-// Components
 import BaseButton from "@/components/base-button";
-
-// Contexts
 import { useSignatureContext } from "@/contexts/signature-context";
-
-// Icons
-import { Check, ImagePlus, Trash } from "lucide-react";
-
-// Types
 import { cn } from "@/lib/utils";
-import { SignatureTabs } from "@/types";
+import { Check, ImagePlus, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
@@ -33,12 +22,12 @@ export default function UploadSignature({
   } = useSignatureContext();
 
   return (
-    <TabsContent value={SignatureTabs.UPLOAD}>
-      <div className="flex gap-2">
+    <div className="w-full">
+      <div className="flex w-full gap-2">
         <label
           htmlFor={uploadSignatureImg ? "" : "signature-img"}
           className={cn(
-            "aspect-video h-60 w-full rounded-md border",
+            "h-60 w-full rounded-md border md:aspect-video",
             uploadSignatureImg ? "cursor-default" : "cursor-pointer",
           )}
         >
@@ -90,6 +79,6 @@ export default function UploadSignature({
           <Check />
         </BaseButton>
       </div>
-    </TabsContent>
+    </div>
   );
 }

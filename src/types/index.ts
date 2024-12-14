@@ -60,5 +60,4 @@ export enum ExportTypes {
   CSV = "CSV",
   XML = "XML",
   XLSX = "XLSX",
-  DOCX = "DOCX",
 }

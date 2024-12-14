@@ -1,4 +1,5 @@
 import BaseButton from "@/components/base-button";
+import InvoiceExportModal from "@/components/modals/invoice-export-modal";
 import {
   Card,
   CardContent,
@@ -21,7 +22,6 @@ import {
   Printer,
   Upload,
 } from "lucide-react";
-import { useMemo } from "react";
 import { UseFormReturn } from "react-hook-form";
 import FinalPdf from "./final-pdf";
 import InvoiceTemplate from "./invoice-template";
@@ -40,18 +40,12 @@ export default function Preview({
   setInvoicePdf,
 }: PreviewProps) {
   const isMobile = useIsMobile();
-  const watch = form.watch();
-
-  const pdfUrl = useMemo(() => {
-    if (!invoicePdf) {
-      return null;
-    }
-    return window.URL.createObjectURL(invoicePdf);
-  }, [invoicePdf]);
+  const values = form.watch();
 
   const previewPdfInTab = () => {
-    if (pdfUrl) {
-      window.open(pdfUrl, "_blank");
+    if (invoicePdf) {
+      const url = window.URL.createObjectURL(invoicePdf);
+      window.open(url, "_blank");
     }
   };
 
@@ -60,55 +54,126 @@ export default function Preview({
   };
 
   const downloadPdf = () => {
-    if (pdfUrl) {
+    if (invoicePdf) {
+      const pdfUrl = URL.createObjectURL(invoicePdf);
       const link = document.createElement("a");
       link.href = pdfUrl;
-      link.download = `invoice-${watch.details.invoiceNumber}.pdf`;
+      link.download = `invoice-${values.details.invoiceNumber}.pdf`;
       link.click();
+
+      window.URL.revokeObjectURL(pdfUrl);
     }
   };
 
   const printPdf = () => {
-    if (pdfUrl) {
-      const iframe = document.createElement("iframe");
-      iframe.style.display = "none";
-      iframe.src = pdfUrl;
-      document.body.appendChild(iframe);
-      iframe.contentWindow?.print();
+    if (invoicePdf) {
+      const pdfUrl = URL.createObjectURL(invoicePdf);
+      const printWindow = window.open(pdfUrl, "_blank");
+      if (printWindow) {
+        printWindow.onload = () => {
+          printWindow.print();
+        };
+      }
     }
   };
+
+  //   const saveInvoice = () => {
+  //           if (invoicePdf) {
+  //               // If get values function is provided, allow to save the invoice
+  //               if (getValues) {
+  //                   // Retrieve the existing array from local storage or initialize an empty array
+  //                   const savedInvoicesJSON = localStorage.getItem("savedInvoices");
+  //                   const savedInvoices = savedInvoicesJSON
+  //                       ? JSON.parse(savedInvoicesJSON)
+  //                       : [];
+
+  //                   const updatedDate = new Date().toLocaleDateString(
+  //                       "en-US",
+  //                       SHORT_DATE_OPTIONS
+  //                   );
+
+  //                   const formValues = getValues();
+  //                   formValues.details.updatedAt = updatedDate;
+
+  //                   const existingInvoiceIndex = savedInvoices.findIndex(
+  //                       (invoice: InvoiceType) => {
+  //                           return (
+  //                               invoice.details.invoiceNumber ===
+  //                               formValues.details.invoiceNumber
+  //                           );
+  //                       }
+  //                   );
+
+  //                   // If invoice already exists
+  //                   if (existingInvoiceIndex !== -1) {
+  //                       savedInvoices[existingInvoiceIndex] = formValues;
+
+  //                       // Toast
+  //                       modifiedInvoiceSuccess();
+  //                   } else {
+  //                       // Add the form values to the array
+  //                       savedInvoices.push(formValues);
+
+  //                       // Toast
+  //                       saveInvoiceSuccess();
+  //                   }
+
+  //                   localStorage.setItem(
+  //                       "savedInvoices",
+  //                       JSON.stringify(savedInvoices)
+  //                   );
+
+  //                   setSavedInvoices(savedInvoices);
+  //               }
+  //           }
+  //       };
+
+  //   const deleteInvoice = (index: number) => {
+  //           if (index >= 0 && index < savedInvoices.length) {
+  //               const updatedInvoices = [...savedInvoices];
+  //               updatedInvoices.splice(index, 1);
+  //               setSavedInvoices(updatedInvoices);
+
+  //               const updatedInvoicesJSON = JSON.stringify(updatedInvoices);
+
+  //               localStorage.setItem("savedInvoices", updatedInvoicesJSON);
+  //           }
+  //       };
 
   return (
     <Card className="h-fit">
       <CardHeader>
-        <CardTitle>{pdfUrl ? "Final Invoice" : "Preview"}</CardTitle>
+        <CardTitle>{invoicePdf ? "Final Invoice" : "Preview"}</CardTitle>
         <CardDescription>
-          {pdfUrl
+          {invoicePdf
             ? "This is how your final invoice looks like"
             : "This is how your invoice will look like"}
         </CardDescription>
       </CardHeader>
-      <CardContent className={cn(pdfUrl && !isMobile ? "" : "p-0")}>
-        {pdfUrl && (
+      <CardContent className={cn(invoicePdf && !isMobile ? "" : "p-0")}>
+        {invoicePdf && (
           <BaseButton
             variant={"link"}
             tooltipLabel="Back to live preview"
             size="sm"
             onClick={removeFinalPdf}
-            className={cn("mb-3", pdfUrl && !isMobile ? "" : "p-6")}
+            className={cn("mb-3", invoicePdf && !isMobile ? "" : "p-6")}
           >
             <MoveLeft className="h-5 w-5" />
             Back to Live Preview
           </BaseButton>
         )}
         <div
-          className={cn("my-1 rounded-xl", pdfUrl && !isMobile ? "border" : "")}
+          className={cn(
+            "my-1 rounded-xl",
+            invoicePdf && !isMobile ? "border" : "",
+          )}
         >
-          {pdfUrl ? (
+          {invoicePdf ? (
             <>
               {isMobile ? (
                 <div className="flex min-h-[25rem] flex-col items-center justify-center gap-4 text-balance text-center">
-                  <h2 className="font-bold text-destructive">
+                  <h2 className="font-bold">
                     Generated PDF Preview is not available on mobile devices due
                     to browser restrictions..! 📱
                   </h2>
@@ -117,17 +182,17 @@ export default function Preview({
                   </p>
                 </div>
               ) : (
-                <FinalPdf pdfUrl={pdfUrl} />
+                <FinalPdf invoicePdf={invoicePdf} />
               )}
             </>
           ) : (
-            <InvoiceTemplate data={watch} />
+            <InvoiceTemplate data={values} />
           )}
         </div>
       </CardContent>
       <CardFooter className="flex w-full flex-col gap-6">
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {pdfUrl ? (
+          {invoicePdf ? (
             <>
               <BaseButton
                 tooltipLabel="Preview invoice in new tab"
@@ -167,13 +232,15 @@ export default function Preview({
               >
                 <FileInput /> Load Invoice
               </BaseButton>
-              <BaseButton
-                tooltipLabel="Export Invoice to file"
-                variant="outline"
-                type="button"
-              >
-                <Upload /> Export Invoice
-              </BaseButton>
+              <InvoiceExportModal values={values}>
+                <BaseButton
+                  tooltipLabel="Export Invoice to file"
+                  variant="outline"
+                  type="button"
+                >
+                  <Upload /> Export Invoice
+                </BaseButton>
+              </InvoiceExportModal>
               {ENV === "production" && (
                 <BaseButton
                   variant="outline"
@@ -187,7 +254,7 @@ export default function Preview({
               <BaseButton
                 type="submit"
                 loading={invoicePdfLoading}
-                loadingText="Generating PDF..."
+                loadingText="Generating..."
                 tooltipLabel="Generate PDF from invoice"
               >
                 <FileOutput /> Generate PDF
@@ -195,7 +262,7 @@ export default function Preview({
             </>
           )}
         </div>
-        {pdfUrl && (
+        {invoicePdf && (
           <div className="text-left">
             <p className="text-xs text-muted-foreground">
               * PDF will be removed once you refresh the page

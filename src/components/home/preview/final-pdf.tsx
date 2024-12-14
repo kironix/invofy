@@ -1,10 +1,18 @@
 import { AspectRatio } from "@/components/ui/aspect-ratio";
+import { useMemo } from "react";
 
 interface FinalPdfProps {
-  pdfUrl: string | null;
+  invoicePdf: Blob | null;
 }
 
-export default function FinalPdf({ pdfUrl }: FinalPdfProps) {
+export default function FinalPdf({ invoicePdf }: FinalPdfProps) {
+  const pdfUrl = useMemo(() => {
+    if (!invoicePdf) {
+      return null;
+    }
+    return window.URL.createObjectURL(invoicePdf);
+  }, [invoicePdf]);
+
   return (
     <>
       <AspectRatio ratio={1 / 1.4}>

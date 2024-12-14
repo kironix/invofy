@@ -10,7 +10,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 // Contexts
 import { useSignatureContext } from "@/contexts/signature-context";
@@ -25,6 +24,7 @@ import { isDataUrl } from "@/utils/helpers";
 import { InvoiceType, SignatureTabs } from "@/types";
 import { useTranslations } from "next-intl";
 import { UseFormReturn } from "react-hook-form";
+import BaseButton from "../base-button";
 import DrawSignature from "./tabs/draw-signature";
 import TypeSignature from "./tabs/type-signature";
 import UploadSignature from "./tabs/upload-signature";
@@ -47,16 +47,27 @@ export default function SignatureModal({ form }: SignatureModalProps) {
 
   const [open, setOpen] = useState(false);
 
-  const [tab, setTab] = useState<string>(SignatureTabs.DRAW);
+  const [activeTab, setActiveTab] = useState<string>(SignatureTabs.DRAW);
 
-  const onTabChange = (value: string) => {
-    setTab(value as string);
-  };
+  const tabs = [
+    {
+      label: t("steps.summary.signature.draw"),
+      value: SignatureTabs.DRAW,
+    },
+    {
+      label: t("steps.summary.signature.type"),
+      value: SignatureTabs.TYPE,
+    },
+    {
+      label: t("steps.summary.signature.upload"),
+      value: SignatureTabs.UPLOAD,
+    },
+  ];
 
   const signature = form.watch("details.signature.data");
 
   const handleSaveSignature = () => {
-    if (tab == SignatureTabs.DRAW) {
+    if (activeTab == SignatureTabs.DRAW) {
       handleCanvasEnd();
       form.setValue("details.signature.data", signatureData, {
         shouldDirty: true,
@@ -65,7 +76,7 @@ export default function SignatureModal({ form }: SignatureModalProps) {
       setOpen(false);
     }
 
-    if (tab == SignatureTabs.TYPE) {
+    if (activeTab == SignatureTabs.TYPE) {
       form.setValue(
         "details.signature",
         {
@@ -80,7 +91,7 @@ export default function SignatureModal({ form }: SignatureModalProps) {
       setOpen(false);
     }
 
-    if (tab == SignatureTabs.UPLOAD) {
+    if (activeTab == SignatureTabs.UPLOAD) {
       form.setValue("details.signature.data", uploadSignatureImg, {
         shouldDirty: true,
       });
@@ -97,7 +108,7 @@ export default function SignatureModal({ form }: SignatureModalProps) {
         }
       }, 50);
     }
-  }, [open, tab]);
+  }, [open, activeTab]);
 
   return (
     <div className="flex">
@@ -140,22 +151,29 @@ export default function SignatureModal({ form }: SignatureModalProps) {
         </DialogTrigger>
         <DialogContent className="select-none">
           <DialogTitle>{t("steps.summary.signature.heading")}</DialogTitle>
-          <Tabs value={tab} onValueChange={onTabChange}>
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value={SignatureTabs.DRAW}>
-                {t("steps.summary.signature.draw")}
-              </TabsTrigger>
-              <TabsTrigger value={SignatureTabs.TYPE}>
-                {t("steps.summary.signature.type")}
-              </TabsTrigger>
-              <TabsTrigger value={SignatureTabs.UPLOAD}>
-                {t("steps.summary.signature.upload")}
-              </TabsTrigger>
-            </TabsList>
+          <div className="grid grid-cols-3 gap-2">
+            {tabs.map((tab) => (
+              <BaseButton
+                key={tab.value}
+                type="button"
+                variant={activeTab === tab.value ? "default" : "outline"}
+                size="sm"
+                onClick={() => setActiveTab(tab.value)}
+                className="w-full"
+              >
+                {tab.label}
+              </BaseButton>
+            ))}
+          </div>
+          {activeTab === SignatureTabs.DRAW && (
             <DrawSignature handleSaveSignature={handleSaveSignature} />
+          )}
+          {activeTab === SignatureTabs.TYPE && (
             <TypeSignature handleSaveSignature={handleSaveSignature} />
+          )}
+          {activeTab === SignatureTabs.UPLOAD && (
             <UploadSignature handleSaveSignature={handleSaveSignature} />
-          </Tabs>
+          )}
         </DialogContent>
       </Dialog>
     </div>

@@ -83,7 +83,7 @@ export default function LineItems({ form }: LineItemsProps) {
 
   return (
     <section className="flex w-full flex-col gap-2">
-      <h4 className="text-xl font-semibold">{t("steps.lineItems.heading")}:</h4>
+      <h2 className="font-semibold">{t("steps.lineItems.heading")}:</h2>
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}

@@ -1,6 +1,7 @@
 "use client";
 
 import BaseButton from "@/components/base-button";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -91,16 +92,15 @@ export default function Editor({ form }: EditorProps) {
       <CardContent>
         <div className="flex flex-wrap items-center gap-2">
           {tabs.map((tab) => (
-            <BaseButton
+            <Button
               key={tab.value}
-              tooltipLabel={`Go to ${tab.label}`}
               type="button"
               variant={activeTab.value === tab.value ? "default" : "outline"}
               size="sm"
               onClick={() => setActiveTab(tab)}
             >
               {tab.step}. {tab.label}
-            </BaseButton>
+            </Button>
           ))}
         </div>
         <div className="mt-8">
