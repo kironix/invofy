@@ -1,9 +1,5 @@
 "use client";
 
-// RHF
-import { FieldValues, Path, UseFormReturn } from "react-hook-form";
-
-// ShadCn
 import {
   FormControl,
   FormField,
@@ -20,32 +16,28 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
-// Hooks
 import useCurrencies from "@/hooks/use-currencies";
+import { CurrencyType, NameType } from "@/types";
+import { useFormContext } from "react-hook-form";
 
-// Types
-import { CurrencyType } from "@/types";
-
-interface CurrencySelectorProps<T extends FieldValues> {
-  form: UseFormReturn<T>;
-  name: Path<T>;
+interface CurrencySelectorProps {
+  name: NameType;
   label: string;
   placeholder: string;
 }
 
-export default function CurrencySelector<T extends FieldValues>({
-  form,
+export default function CurrencySelector({
   name,
   label,
   placeholder,
-}: CurrencySelectorProps<T>) {
+}: CurrencySelectorProps) {
+  const { control } = useFormContext();
   const { currencies, isLoading } = useCurrencies();
 
   return (
     <div>
       <FormField
-        control={form.control}
+        control={control}
         name={name}
         render={({ field }) => (
           <FormItem>

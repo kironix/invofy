@@ -1,8 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-// ShadCn
 import {
   Dialog,
   DialogContent,
@@ -10,30 +7,19 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-
-// Contexts
 import { useSignatureContext } from "@/contexts/signature-context";
-
-// Icons
-import { FileSignature } from "lucide-react";
-
-// Helpers
-import { isDataUrl } from "@/utils/helpers";
-
-// Types
 import { InvoiceType, SignatureTabs } from "@/types";
+import { isDataUrl } from "@/utils/helpers";
+import { FileSignature } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { UseFormReturn } from "react-hook-form";
+import { useEffect, useState } from "react";
+import { useFormContext } from "react-hook-form";
 import BaseButton from "../base-button";
 import DrawSignature from "./tabs/draw-signature";
 import TypeSignature from "./tabs/type-signature";
 import UploadSignature from "./tabs/upload-signature";
 
-interface SignatureModalProps {
-  form: UseFormReturn<InvoiceType>;
-}
-
-export default function SignatureModal({ form }: SignatureModalProps) {
+export default function SignatureModal() {
   const {
     handleCanvasEnd,
     signatureData,
@@ -42,6 +28,8 @@ export default function SignatureModal({ form }: SignatureModalProps) {
     uploadSignatureImg,
     signatureRef,
   } = useSignatureContext();
+
+  const { watch, setValue } = useFormContext<InvoiceType>();
 
   const t = useTranslations("form");
 
@@ -64,12 +52,12 @@ export default function SignatureModal({ form }: SignatureModalProps) {
     },
   ];
 
-  const signature = form.watch("details.signature.data");
+  const signature = watch("details.signature.data");
 
   const handleSaveSignature = () => {
     if (activeTab == SignatureTabs.DRAW) {
       handleCanvasEnd();
-      form.setValue("details.signature.data", signatureData, {
+      setValue("details.signature.data", signatureData, {
         shouldDirty: true,
       });
 
@@ -77,7 +65,7 @@ export default function SignatureModal({ form }: SignatureModalProps) {
     }
 
     if (activeTab == SignatureTabs.TYPE) {
-      form.setValue(
+      setValue(
         "details.signature",
         {
           data: typedSignature,
@@ -92,7 +80,7 @@ export default function SignatureModal({ form }: SignatureModalProps) {
     }
 
     if (activeTab == SignatureTabs.UPLOAD) {
-      form.setValue("details.signature.data", uploadSignatureImg, {
+      setValue("details.signature.data", uploadSignatureImg, {
         shouldDirty: true,
       });
       setOpen(false);

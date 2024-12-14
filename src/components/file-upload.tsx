@@ -1,25 +1,26 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { InvoiceType, NameType } from "@/types";
 import { ImagePlus, Trash } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
-import { FieldValues, Path, PathValue, UseFormReturn } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import BaseButton from "./base-button";
 
-interface FileUploadProps<T extends FieldValues> {
-  form: UseFormReturn<T>;
-  name: Path<T>;
+interface FileUploadProps {
+  name: NameType;
   label: string;
   placeholder: string;
 }
 
-export default function FileUpload<T extends FieldValues>({
-  form,
+export default function FileUpload({
   name,
   label,
   placeholder,
-}: FileUploadProps<T>) {
+}: FileUploadProps) {
+  const { setValue } = useFormContext<InvoiceType>();
+
   const [file, setFile] = useState<File | null>(null);
 
   const fileToBase64 = (file: File): Promise<string> => {
@@ -70,7 +71,7 @@ export default function FileUpload<T extends FieldValues>({
             const base64 = file && (await fileToBase64(file));
             if (file) {
               setFile(file);
-              form.setValue(name, base64 as PathValue<T, Path<T>>);
+              setValue(name, base64);
             }
           }}
         />
@@ -83,7 +84,7 @@ export default function FileUpload<T extends FieldValues>({
           size="sm"
           onClick={() => {
             setFile(null);
-            form.setValue(name, "" as PathValue<T, Path<T>>);
+            setValue(name, "");
           }}
         >
           <Trash /> Remove

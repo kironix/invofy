@@ -14,13 +14,12 @@ import { useEffect } from "react";
 import {
   FieldArrayWithId,
   Path,
-  UseFormReturn,
+  useFormContext,
   useWatch,
 } from "react-hook-form";
 
 type SingleItemProps = {
-  form: UseFormReturn<InvoiceType>;
-  name: Path<InvoiceType>;
+  name: NameType;
   index: number;
   fields: ItemType[];
   field: FieldArrayWithId<ItemType>;
@@ -30,7 +29,6 @@ type SingleItemProps = {
 };
 
 export default function SingleItem({
-  form,
   name,
   index,
   fields,
@@ -39,40 +37,39 @@ export default function SingleItem({
   moveFieldDown,
   removeField,
 }: SingleItemProps) {
+  const { control, setValue } = useFormContext<InvoiceType>();
+
   const t = useTranslations("form");
 
   const itemName = useWatch({
     name: `${name}[${index}].name` as Path<InvoiceType>,
-    control: form.control,
+    control,
   });
 
   const rate = useWatch({
     name: `${name}[${index}].unitPrice` as Path<InvoiceType>,
-    control: form.control,
+    control,
   });
 
   const quantity = useWatch({
     name: `${name}[${index}].quantity` as Path<InvoiceType>,
-    control: form.control,
+    control,
   });
 
   const total = useWatch({
     name: `${name}[${index}].total` as Path<InvoiceType>,
-    control: form.control,
+    control,
   });
 
   const currency = useWatch({
     name: `details.currency`,
-    control: form.control,
+    control,
   });
 
   useEffect(() => {
     if (rate != undefined && quantity != undefined) {
       const calculatedTotal = (Number(rate) * Number(quantity))?.toFixed(2);
-      form.setValue(
-        `${name}[${index}].total` as Path<InvoiceType>,
-        calculatedTotal,
-      );
+      setValue(`${name}[${index}].total` as Path<InvoiceType>, calculatedTotal);
     }
   }, [rate, quantity]);
 
@@ -141,28 +138,22 @@ export default function SingleItem({
         key={index}
       >
         <FormInput
-          form={form}
           name={`${name}[${index}].name` as Path<InvoiceType>}
           label={t("steps.lineItems.name")}
           placeholder="Item name"
         />
-
         <FormInput
-          form={form}
           name={`${name}[${index}].quantity` as Path<InvoiceType>}
           type="number"
           label={t("steps.lineItems.quantity")}
           placeholder={t("steps.lineItems.quantity")}
         />
-
         <FormInput
-          form={form}
           name={`${name}[${index}].unitPrice` as Path<InvoiceType>}
           type="number"
           label={t("steps.lineItems.rate")}
           placeholder={t("steps.lineItems.rate")}
         />
-
         <div className="flex flex-col gap-2">
           <div>
             <Label>{t("steps.lineItems.total")}</Label>
@@ -177,7 +168,6 @@ export default function SingleItem({
         </div>
       </div>
       <FormTextarea
-        form={form}
         name={`${name}[${index}].description` as Path<InvoiceType>}
         label={t("steps.lineItems.description")}
         placeholder="Item description"

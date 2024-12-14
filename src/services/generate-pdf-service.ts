@@ -1,5 +1,3 @@
-"use server";
-
 import { InvoiceType } from "@/types";
 import { getInvoiceTemplate } from "@/utils/helpers";
 import { CHROMIUM_EXECUTABLE_PATH, ENV, TAILWIND_CDN } from "@/utils/variables";

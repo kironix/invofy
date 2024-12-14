@@ -7,15 +7,15 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { NameType } from "@/types";
 import { Percent, RefreshCw } from "lucide-react";
 import React from "react";
-import { FieldValues, Path, UseFormReturn } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import BaseButton from "./base-button";
 
-type ChargeInputProps<T extends FieldValues> = {
-  form: UseFormReturn<T>;
+interface ChargeInputProps {
   label: string;
-  name: Path<T>;
+  name: NameType;
   switchAmountType: (
     type: string,
     setType: React.Dispatch<React.SetStateAction<string>>,
@@ -23,21 +23,21 @@ type ChargeInputProps<T extends FieldValues> = {
   type: string;
   setType: React.Dispatch<React.SetStateAction<string>>;
   currency: string;
-};
+}
 
-export default function ChargeInput<T extends FieldValues>({
-  form,
+export default function ChargeInput({
   label,
   name,
   switchAmountType,
   type,
   setType,
   currency,
-}: ChargeInputProps<T>) {
+}: ChargeInputProps) {
+  const { control } = useFormContext();
+
   return (
     <div className="flex items-center justify-between">
       <p className="text-sm font-medium leading-none">{label}</p>
-
       <div className="flex items-center gap-1">
         <BaseButton
           variant="ghost"
@@ -46,9 +46,8 @@ export default function ChargeInput<T extends FieldValues>({
         >
           <RefreshCw />
         </BaseButton>
-
         <FormField
-          control={form.control}
+          control={control}
           name={name}
           render={({ field }) => (
             <FormItem>

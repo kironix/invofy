@@ -3,21 +3,17 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { InvoiceType } from "@/types";
 import { templates } from "@/utils/variables";
-import { UseFormReturn } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 
-interface InvoiceTemplateSelectorProps {
-  form: UseFormReturn<InvoiceType>;
-}
+export default function InvoiceTemplateSelector() {
+  const { watch, setValue } = useFormContext<InvoiceType>();
 
-export default function InvoiceTemplateSelector({
-  form,
-}: InvoiceTemplateSelectorProps) {
   return (
     <div className="space-y-2">
       <Label>Invoice Template</Label>
       <RadioGroup
-        value={form.watch("details.templateName")}
-        onValueChange={(value) => form.setValue("details.templateName", value)}
+        value={watch("details.templateName")}
+        onValueChange={(value) => setValue("details.templateName", value)}
         defaultValue={templates[0].value}
       >
         {templates.map((template, i) => (

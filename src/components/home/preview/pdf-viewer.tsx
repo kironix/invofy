@@ -1,3 +1,5 @@
+"use client";
+
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { useMemo } from "react";
 
@@ -5,7 +7,7 @@ interface FinalPdfProps {
   invoicePdf: Blob | null;
 }
 
-export default function FinalPdf({ invoicePdf }: FinalPdfProps) {
+export default function PdfViewer({ invoicePdf }: FinalPdfProps) {
   const pdfUrl = useMemo(() => {
     if (!invoicePdf) {
       return null;

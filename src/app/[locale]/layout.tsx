@@ -1,8 +1,19 @@
-import BaseLayout from "@/components/base-layout";
+import { Toaster } from "@/components/ui/toaster";
+import Providers from "@/contexts/providers";
 import { routing } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
+import { JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
+import NextTopLoader from "nextjs-toploader";
+
+const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"] });
 
 type Props = {
   children: React.ReactNode;
@@ -10,7 +21,8 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  const locales = routing.locales.map((locale) => ({ locale }));
+  return locales;
 }
 
 export async function generateMetadata({
@@ -39,7 +51,22 @@ export default async function RootLayout({
   if (!routing.locales.includes(locale)) {
     notFound();
   }
+
+  const messages = await getMessages();
+
   setRequestLocale(locale);
 
-  return <BaseLayout locale={locale}>{children}</BaseLayout>;
+  return (
+    <html lang={locale} suppressHydrationWarning>
+      <body className={cn("antialiased", jetBrainsMono.className)}>
+        <NextIntlClientProvider messages={messages}>
+          <Providers>
+            <main>{children}</main>
+            <Toaster />
+            <NextTopLoader />
+          </Providers>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
 }

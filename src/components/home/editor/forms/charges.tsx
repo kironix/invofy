@@ -7,13 +7,9 @@ import { useChargesContext } from "@/contexts/charge-context";
 import { InvoiceType } from "@/types";
 import { formatNumberWithCommas } from "@/utils/helpers";
 import { useTranslations } from "next-intl";
-import { useFormContext, UseFormReturn } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 
-interface ChargesProps {
-  form: UseFormReturn<InvoiceType>;
-}
-
-export default function Charges({ form }: ChargesProps) {
+export default function Charges() {
   const {
     formState: { errors },
   } = useFormContext<InvoiceType>();
@@ -100,7 +96,6 @@ export default function Charges({ form }: ChargesProps) {
         </div>
         {discountSwitch && (
           <ChargeInput
-            form={form}
             label={t("discount")}
             name="details.discountDetails.amount"
             switchAmountType={switchAmountType}
@@ -111,7 +106,6 @@ export default function Charges({ form }: ChargesProps) {
         )}
         {taxSwitch && (
           <ChargeInput
-            form={form}
             label={t("tax")}
             name="details.taxDetails.amount"
             switchAmountType={switchAmountType}
@@ -122,7 +116,6 @@ export default function Charges({ form }: ChargesProps) {
         )}
         {shippingSwitch && (
           <ChargeInput
-            form={form}
             label={t("shipping")}
             name="details.shippingDetails.cost"
             switchAmountType={switchAmountType}

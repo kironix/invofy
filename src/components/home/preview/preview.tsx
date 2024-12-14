@@ -1,3 +1,5 @@
+"use client";
+
 import BaseButton from "@/components/base-button";
 import InvoiceExportModal from "@/components/modals/invoice-export-modal";
 import InvoiceLoaderModal from "@/components/modals/invoice-loader-modal";
@@ -9,7 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useInvoices } from "@/hooks/use-invoices";
+import { useInvoiceContext } from "@/contexts/invoice-context";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { InvoiceType } from "@/types";
@@ -26,86 +28,58 @@ import {
   Printer,
   Upload,
 } from "lucide-react";
-import { UseFormReturn } from "react-hook-form";
-import FinalPdf from "./final-pdf";
+import { useFormContext } from "react-hook-form";
 import InvoiceTemplate from "./invoice-template";
+import PdfViewer from "./pdf-viewer";
 
-interface PreviewProps {
-  form: UseFormReturn<InvoiceType>;
-  invoicePdfLoading: boolean;
-  invoicePdf: Blob | null;
-  setInvoicePdf: (pdf: Blob | null) => void;
-}
+export default function Preview() {
+  const {
+    invoicePdf,
+    invoicePdfLoading,
+    saveInvoice,
+    previewPdfInTab,
+    printPdf,
+    savedInvoices,
+    removeFinalPdf,
+    downloadPdf,
+    areAllFieldsEmpty,
+  } = useInvoiceContext();
 
-export default function Preview({
-  form,
-  invoicePdfLoading,
-  invoicePdf,
-  setInvoicePdf,
-}: PreviewProps) {
   const isMobile = useIsMobile();
-  const values = form.watch();
+  const { watch, reset } = useFormContext<InvoiceType>();
 
-  const { saveInvoice, savedInvoices } = useInvoices();
+  const values = watch();
 
   const isExistingInvoice = savedInvoices.some(
     (invoice: InvoiceType) =>
       invoice.details.invoiceNumber === values.details.invoiceNumber,
   );
 
-  const previewPdfInTab = () => {
-    if (invoicePdf) {
-      const url = window.URL.createObjectURL(invoicePdf);
-      window.open(url, "_blank");
-    }
-  };
-
-  const removeFinalPdf = () => {
-    setInvoicePdf(null);
-  };
-
-  const downloadPdf = () => {
-    if (invoicePdf) {
-      const pdfUrl = URL.createObjectURL(invoicePdf);
-      const link = document.createElement("a");
-      link.href = pdfUrl;
-      link.download = `invoice-${values.details.invoiceNumber}.pdf`;
-      link.click();
-
-      window.URL.revokeObjectURL(pdfUrl);
-    }
-  };
-
-  const printPdf = () => {
-    if (invoicePdf) {
-      const pdfUrl = URL.createObjectURL(invoicePdf);
-      const printWindow = window.open(pdfUrl, "_blank");
-      if (printWindow) {
-        printWindow.onload = () => {
-          printWindow.print();
-        };
-      }
-    }
-  };
-
   return (
     <Card className="h-fit">
       <CardHeader>
-        <CardTitle>{invoicePdf ? "Final Invoice" : "Preview"}</CardTitle>
+        <CardTitle>
+          {invoicePdf.size > 0 ? "Final Invoice" : "Preview"}
+        </CardTitle>
         <CardDescription>
-          {invoicePdf
+          {invoicePdf.size > 0
             ? "This is how your final invoice looks like"
             : "This is how your invoice will look like"}
         </CardDescription>
       </CardHeader>
-      <CardContent className={cn(invoicePdf && !isMobile ? "" : "p-0")}>
-        {invoicePdf && (
+      <CardContent
+        className={cn(invoicePdf.size > 0 && !isMobile ? "" : "p-0")}
+      >
+        {invoicePdf.size > 0 && (
           <BaseButton
             variant={"link"}
             tooltipLabel="Back to live preview"
             size="sm"
             onClick={removeFinalPdf}
-            className={cn("mb-3", invoicePdf && !isMobile ? "" : "p-6")}
+            className={cn(
+              "mb-3",
+              invoicePdf.size > 0 && !isMobile ? "" : "p-6",
+            )}
           >
             <MoveLeft className="h-5 w-5" />
             Back to Live Preview
@@ -113,11 +87,11 @@ export default function Preview({
         )}
         <div
           className={cn(
-            "my-1 rounded-xl",
-            invoicePdf && !isMobile ? "border" : "",
+            "mb-5 mt-1 rounded-xl",
+            invoicePdf.size > 0 && !isMobile ? "border" : "",
           )}
         >
-          {invoicePdf ? (
+          {invoicePdf.size > 0 ? (
             <>
               {isMobile ? (
                 <div className="flex min-h-[25rem] flex-col items-center justify-center gap-4 text-balance text-center">
@@ -130,7 +104,7 @@ export default function Preview({
                   </p>
                 </div>
               ) : (
-                <FinalPdf invoicePdf={invoicePdf} />
+                <PdfViewer invoicePdf={invoicePdf} />
               )}
             </>
           ) : (
@@ -140,7 +114,7 @@ export default function Preview({
       </CardContent>
       <CardFooter className="flex w-full flex-col gap-6">
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {invoicePdf ? (
+          {invoicePdf.size > 0 ? (
             <>
               <BaseButton
                 tooltipLabel="Preview invoice in new tab"
@@ -162,7 +136,7 @@ export default function Preview({
               </BaseButton>
               <BaseButton
                 tooltipLabel="Save invoice"
-                onClick={() => saveInvoice(values)}
+                onClick={saveInvoice}
                 size="sm"
                 variant={"outline"}
                 disabled={isExistingInvoice}
@@ -201,6 +175,7 @@ export default function Preview({
                   tooltipLabel="Export Invoice to file"
                   variant="outline"
                   type="button"
+                  disabled={!areAllFieldsEmpty}
                 >
                   <Upload /> Export Invoice
                 </BaseButton>
@@ -210,7 +185,7 @@ export default function Preview({
                   variant="outline"
                   tooltipLabel="New Invoice (Clear all fields)"
                   type="reset"
-                  onClick={() => form.reset()}
+                  onClick={() => reset()}
                 >
                   <FilePlus2 /> New Invoice
                 </BaseButton>
@@ -220,13 +195,14 @@ export default function Preview({
                 loading={invoicePdfLoading}
                 loadingText="Generating..."
                 tooltipLabel="Generate PDF from invoice"
+                disabled={!areAllFieldsEmpty}
               >
                 <FileOutput /> Generate PDF
               </BaseButton>
             </>
           )}
         </div>
-        {invoicePdf && (
+        {invoicePdf.size > 0 && (
           <div className="text-left">
             <p className="text-xs text-muted-foreground">
               * PDF will be removed once you refresh the page

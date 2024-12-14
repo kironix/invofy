@@ -14,28 +14,29 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { NameType } from "@/types";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useState } from "react";
-import { FieldValues, Path, UseFormReturn } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import BaseButton from "./base-button";
 
-interface DatePickerFormFieldProps<T extends FieldValues> {
-  form: UseFormReturn<T>;
-  name: Path<T>;
+interface DatePickerFormFieldProps {
+  name: NameType;
   label: string;
 }
 
-export default function DatePickerFormField<T extends FieldValues>({
-  form,
+export default function DatePickerFormField({
   name,
   label,
-}: DatePickerFormFieldProps<T>) {
+}: DatePickerFormFieldProps) {
+  const { control } = useFormContext();
+
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 
   return (
     <FormField
-      control={form.control}
+      control={control}
       name={name}
       render={({ field }) => (
         <FormItem className="w-full">

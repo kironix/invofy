@@ -1,12 +1,10 @@
+import { InvoiceType } from "@/types";
 import { ReactNode } from "react";
 
-// Types
-import { InvoiceType } from "@/types";
-
-type InvoiceLayoutProps = {
+interface InvoiceLayoutProps {
   data: InvoiceType;
   children: ReactNode;
-};
+}
 
 export default function InvoiceLayout({ data, children }: InvoiceLayoutProps) {
   const { details } = data;
@@ -26,7 +24,7 @@ export default function InvoiceLayout({ data, children }: InvoiceLayoutProps) {
       <link
         href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet"
-      ></link>
+      />
       {details.signature?.fontFamily && (
         <>
           <link href={fontHref} rel="stylesheet" />

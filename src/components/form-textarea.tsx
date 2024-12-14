@@ -6,28 +6,29 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { FieldValues, Path, UseFormReturn } from "react-hook-form";
+import { NameType } from "@/types";
+import { useFormContext } from "react-hook-form";
 
-interface FormInputProps<T extends FieldValues> {
-  form: UseFormReturn<T>;
-  name: Path<T>;
+interface FormInputProps {
+  name: NameType;
   type?: HTMLTextAreaElement["type"];
   label: string;
   placeholder: string;
   className?: string;
 }
 
-export default function FormTextarea<T extends FieldValues>({
-  form,
+export default function FormTextarea({
   name,
   type = "text",
   label,
   placeholder,
   className,
-}: FormInputProps<T>) {
+}: FormInputProps) {
+  const { control } = useFormContext();
+
   return (
     <FormField
-      control={form.control}
+      control={control}
       name={name}
       render={({ field }) => (
         <FormItem className="w-full">

@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useInvoices } from "@/hooks/use-invoices";
+import { useInvoiceContext } from "@/contexts/invoice-context";
 import { useState } from "react";
 import SavedInvoicesList from "./saved-invoices-list";
 
@@ -21,7 +21,7 @@ export default function InvoiceLoaderModal({
 }: InvoiceLoaderModalType) {
   const [open, setOpen] = useState(false);
 
-  const { savedInvoices } = useInvoices();
+  const { savedInvoices } = useInvoiceContext();
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

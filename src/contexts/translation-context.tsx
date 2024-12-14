@@ -1,7 +1,5 @@
-import React, { createContext, useContext } from "react";
-
-// Next Intl
 import { useTranslations } from "next-intl";
+import React, { createContext, useContext } from "react";
 
 const defaultTranslationContext = {
   _t: (key: string) => "",
@@ -21,9 +19,7 @@ type TranslationProviderProps = {
   children: React.ReactNode;
 };
 
-export default function TranslationProvider({
-  children,
-}: TranslationProviderProps) {
+export const TranslationProvider = ({ children }: TranslationProviderProps) => {
   const _t = useTranslations();
 
   return (
@@ -31,4 +27,4 @@ export default function TranslationProvider({
       {children}
     </TranslationContext.Provider>
   );
-}
+};

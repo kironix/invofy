@@ -10,22 +10,16 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { InvoiceType } from "@/types";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { UseFormReturn } from "react-hook-form";
 import FromTo from "./forms/from-to";
 import InvoiceDetails from "./forms/invoice-details";
 import LineItems from "./forms/line-items";
 import PaymentInfo from "./forms/payment-info";
 import Summary from "./forms/summary";
 
-interface EditorProps {
-  form: UseFormReturn<InvoiceType>;
-}
-
-export default function Editor({ form }: EditorProps) {
+export default function Editor() {
   const t = useTranslations("form");
 
   const tabs = [
@@ -104,13 +98,11 @@ export default function Editor({ form }: EditorProps) {
           ))}
         </div>
         <div className="mt-8">
-          {activeTab.value === "fromAndTo" && <FromTo form={form} />}
-          {activeTab.value === "invoiceDetails" && (
-            <InvoiceDetails form={form} />
-          )}
-          {activeTab.value === "lineItems" && <LineItems form={form} />}
-          {activeTab.value === "paymentInfo" && <PaymentInfo form={form} />}
-          {activeTab.value === "summary" && <Summary form={form} />}
+          {activeTab.value === "fromAndTo" && <FromTo />}
+          {activeTab.value === "invoiceDetails" && <InvoiceDetails />}
+          {activeTab.value === "lineItems" && <LineItems />}
+          {activeTab.value === "paymentInfo" && <PaymentInfo />}
+          {activeTab.value === "summary" && <Summary />}
         </div>
       </CardContent>
       <CardFooter className="flex justify-end gap-2">

@@ -17,19 +17,17 @@ import {
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback } from "react";
-import { useFieldArray, UseFormReturn } from "react-hook-form";
+import { useFieldArray, useFormContext } from "react-hook-form";
 import SingleItem from "./single-item";
 
-interface LineItemsProps {
-  form: UseFormReturn<InvoiceType>;
-}
+export default function LineItems() {
+  const { control } = useFormContext<InvoiceType>();
 
-export default function LineItems({ form }: LineItemsProps) {
   const t = useTranslations("form");
 
   const ITEMS_NAME = "details.items";
   const { fields, append, remove, move } = useFieldArray({
-    control: form.control,
+    control: control,
     name: ITEMS_NAME,
   });
 
@@ -94,7 +92,6 @@ export default function LineItems({ form }: LineItemsProps) {
           {fields.map((field, index) => (
             <SingleItem
               key={field.id}
-              form={form}
               name={ITEMS_NAME}
               index={index}
               fields={fields}

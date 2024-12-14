@@ -7,30 +7,27 @@ import SignatureContextProvider from "@/contexts/signature-context";
 import { InvoiceType } from "@/types";
 import { Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { UseFormReturn } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import Charges from "./charges";
 
-interface SummaryProps {
-  form: UseFormReturn<InvoiceType>;
-}
-
-export default function Summary({ form }: SummaryProps) {
+export default function Summary() {
+  const { watch, setValue } = useFormContext<InvoiceType>();
   const t = useTranslations("form.steps.summary");
 
   return (
     <FormFieldWrapper title={t("heading")}>
       <div className="space-y-2">
         <SignatureContextProvider>
-          <Signature form={form} />
+          <Signature />
         </SignatureContextProvider>
-        {form.watch("details.signature.data") && (
+        {watch("details.signature.data") && (
           <BaseButton
             type="button"
             tooltipLabel="Remove signature"
             variant="destructive"
             size="sm"
             onClick={() => {
-              form.setValue("details.signature.data", "");
+              setValue("details.signature.data", "");
             }}
           >
             <Trash /> Remove
@@ -38,17 +35,15 @@ export default function Summary({ form }: SummaryProps) {
         )}
       </div>
       <ChargesContextProvider>
-        <Charges form={form} />
+        <Charges />
       </ChargesContextProvider>
       <FormTextarea
-        form={form}
         name="details.additionalNotes"
         label={t("additionalNotes")}
         placeholder={t("additionalNotes")}
         className="max-h-48 min-h-36"
       />
       <FormTextarea
-        form={form}
         name="details.paymentTerms"
         label={t("paymentTerms")}
         placeholder={t("paymentTerms")}

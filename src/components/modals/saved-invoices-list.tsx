@@ -2,10 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useInvoices } from "@/hooks/use-invoices";
+import { useInvoiceContext } from "@/contexts/invoice-context";
+import { InvoiceType } from "@/types";
 import { formatNumberWithCommas } from "@/utils/helpers";
 import { format } from "date-fns";
 import React from "react";
+import { useFormContext } from "react-hook-form";
 
 type SavedInvoicesListProps = {
   setModalState: React.Dispatch<React.SetStateAction<boolean>>;
@@ -14,8 +16,36 @@ type SavedInvoicesListProps = {
 export default function SavedInvoicesList({
   setModalState,
 }: SavedInvoicesListProps) {
-  const { savedInvoices, deleteInvoice, load, loadAndGeneratePdf } =
-    useInvoices();
+  const { savedInvoices, onFormSubmit, deleteInvoice } = useInvoiceContext();
+  const { reset } = useFormContext<InvoiceType>();
+
+  const updateFields = (selected: any) => {
+    selected.details.dueDate = new Date(selected.details.dueDate);
+    selected.details.invoiceDate = new Date(selected.details.invoiceDate);
+    selected.details.invoiceLogo = "";
+    selected.details.signature = {
+      data: "",
+    };
+  };
+
+  const transformDates = (selected: InvoiceType) => {
+    selected.details.dueDate = format(selected.details.dueDate, "PPP");
+    selected.details.invoiceDate = format(selected.details.invoiceDate, "PPP");
+  };
+
+  const load = (selectedInvoice: InvoiceType) => {
+    if (selectedInvoice) {
+      updateFields(selectedInvoice);
+      reset(selectedInvoice);
+      transformDates(selectedInvoice);
+      setModalState(false);
+    }
+  };
+
+  const loadAndGeneratePdf = (selectedInvoice: InvoiceType) => {
+    load(selectedInvoice);
+    onFormSubmit(selectedInvoice);
+  };
 
   return (
     <div className="flex max-h-72 flex-col gap-5">
