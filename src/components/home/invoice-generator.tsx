@@ -54,7 +54,7 @@ export default function InvoiceGenerator() {
   }, []);
 
   const onSubmit = async (values: InvoiceType) => {
-    generatePdf(values);
+    await generatePdf(values);
   };
 
   return (

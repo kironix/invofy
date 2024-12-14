@@ -1,5 +1,6 @@
 import BaseButton from "@/components/base-button";
 import InvoiceExportModal from "@/components/modals/invoice-export-modal";
+import InvoiceLoaderModal from "@/components/modals/invoice-loader-modal";
 import {
   Card,
   CardContent,
@@ -8,11 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useInvoices } from "@/hooks/use-invoices";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { InvoiceType } from "@/types";
 import { ENV } from "@/utils/variables";
 import {
+  Bookmark,
+  BookmarkCheck,
   DownloadCloudIcon,
   Eye,
   FileInput,
@@ -41,6 +45,13 @@ export default function Preview({
 }: PreviewProps) {
   const isMobile = useIsMobile();
   const values = form.watch();
+
+  const { saveInvoice, savedInvoices } = useInvoices();
+
+  const isExistingInvoice = savedInvoices.some(
+    (invoice: InvoiceType) =>
+      invoice.details.invoiceNumber === values.details.invoiceNumber,
+  );
 
   const previewPdfInTab = () => {
     if (invoicePdf) {
@@ -76,69 +87,6 @@ export default function Preview({
       }
     }
   };
-
-  //   const saveInvoice = () => {
-  //           if (invoicePdf) {
-  //               // If get values function is provided, allow to save the invoice
-  //               if (getValues) {
-  //                   // Retrieve the existing array from local storage or initialize an empty array
-  //                   const savedInvoicesJSON = localStorage.getItem("savedInvoices");
-  //                   const savedInvoices = savedInvoicesJSON
-  //                       ? JSON.parse(savedInvoicesJSON)
-  //                       : [];
-
-  //                   const updatedDate = new Date().toLocaleDateString(
-  //                       "en-US",
-  //                       SHORT_DATE_OPTIONS
-  //                   );
-
-  //                   const formValues = getValues();
-  //                   formValues.details.updatedAt = updatedDate;
-
-  //                   const existingInvoiceIndex = savedInvoices.findIndex(
-  //                       (invoice: InvoiceType) => {
-  //                           return (
-  //                               invoice.details.invoiceNumber ===
-  //                               formValues.details.invoiceNumber
-  //                           );
-  //                       }
-  //                   );
-
-  //                   // If invoice already exists
-  //                   if (existingInvoiceIndex !== -1) {
-  //                       savedInvoices[existingInvoiceIndex] = formValues;
-
-  //                       // Toast
-  //                       modifiedInvoiceSuccess();
-  //                   } else {
-  //                       // Add the form values to the array
-  //                       savedInvoices.push(formValues);
-
-  //                       // Toast
-  //                       saveInvoiceSuccess();
-  //                   }
-
-  //                   localStorage.setItem(
-  //                       "savedInvoices",
-  //                       JSON.stringify(savedInvoices)
-  //                   );
-
-  //                   setSavedInvoices(savedInvoices);
-  //               }
-  //           }
-  //       };
-
-  //   const deleteInvoice = (index: number) => {
-  //           if (index >= 0 && index < savedInvoices.length) {
-  //               const updatedInvoices = [...savedInvoices];
-  //               updatedInvoices.splice(index, 1);
-  //               setSavedInvoices(updatedInvoices);
-
-  //               const updatedInvoicesJSON = JSON.stringify(updatedInvoices);
-
-  //               localStorage.setItem("savedInvoices", updatedInvoicesJSON);
-  //           }
-  //       };
 
   return (
     <Card className="h-fit">
@@ -213,6 +161,20 @@ export default function Preview({
                 Download
               </BaseButton>
               <BaseButton
+                tooltipLabel="Save invoice"
+                onClick={() => saveInvoice(values)}
+                size="sm"
+                variant={"outline"}
+                disabled={isExistingInvoice}
+              >
+                {isExistingInvoice ? (
+                  <BookmarkCheck className="h-5 w-5" />
+                ) : (
+                  <Bookmark className="h-5 w-5" />
+                )}
+                {isExistingInvoice ? "Saved" : "Save"}
+              </BaseButton>
+              <BaseButton
                 tooltipLabel="Print invoice"
                 onClick={printPdf}
                 size="sm"
@@ -225,13 +187,15 @@ export default function Preview({
             </>
           ) : (
             <>
-              <BaseButton
-                tooltipLabel="Load Invoice from file"
-                variant="outline"
-                type="button"
-              >
-                <FileInput /> Load Invoice
-              </BaseButton>
+              <InvoiceLoaderModal>
+                <BaseButton
+                  tooltipLabel="Load Invoice from file"
+                  variant="outline"
+                  type="button"
+                >
+                  <FileInput /> Load Invoice
+                </BaseButton>
+              </InvoiceLoaderModal>
               <InvoiceExportModal values={values}>
                 <BaseButton
                   tooltipLabel="Export Invoice to file"
