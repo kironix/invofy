@@ -222,7 +222,7 @@
       },
       "loadInvoice": {
         "title": "সংরক্ষিত চালানসমূহ",
-        "description": "{count, plural, one {# টি সংরক্ষিত চালান} other {# টি সংরক্ষিত চালান}} আছে",
+        "description": "{count} টি সংরক্ষিত চালান আছে",
         "actions": {
           "load": "লোড করুন",
           "loadAndGenerate": "লোড এবং তৈরি করুন",

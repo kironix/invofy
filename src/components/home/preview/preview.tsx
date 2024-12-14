@@ -191,7 +191,7 @@ export default function Preview() {
               <BaseButton
                 type="submit"
                 loading={invoicePdfLoading}
-                loadingText="Generating..."
+                loadingText={t("actions.generating")}
                 tooltipLabel="Generate PDF from invoice"
                 disabled={!areAllFieldsEmpty}
               >

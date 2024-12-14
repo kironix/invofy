@@ -222,7 +222,7 @@
       },
       "loadInvoice": {
         "title": "Saved Invoices",
-        "description": "You have {count, plural, one {# saved invoice} other {# saved invoices}}",
+        "description": "You have {count} saved {count, plural, one {invoice} other {invoices}}",
         "actions": {
           "load": "Load",
           "loadAndGenerate": "Load & Generate",
