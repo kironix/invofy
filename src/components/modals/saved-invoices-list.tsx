@@ -29,8 +29,10 @@ export default function SavedInvoicesList({
   };
 
   const transformDates = (selected: InvoiceType) => {
-    selected.details.dueDate = format(selected.details.dueDate, "PPP");
-    selected.details.invoiceDate = format(selected.details.invoiceDate, "PPP");
+    selected.details.dueDate = new Date(selected.details.dueDate).toISOString();
+    selected.details.invoiceDate = new Date(
+      selected.details.invoiceDate,
+    ).toISOString();
   };
 
   const load = (selectedInvoice: InvoiceType) => {
@@ -48,7 +50,7 @@ export default function SavedInvoicesList({
   };
 
   return (
-    <div className="flex max-h-72 flex-col gap-5">
+    <div className="flex max-h-72 flex-col gap-5 overflow-y-auto">
       {savedInvoices?.length > 0 ? (
         savedInvoices?.map((invoice, idx) => (
           <Card key={idx} className="rounded-md border p-2">

@@ -34,6 +34,7 @@ import PdfViewer from "./pdf-viewer";
 
 export default function Preview() {
   const {
+    formValues,
     invoicePdf,
     invoicePdfLoading,
     saveInvoice,
@@ -50,9 +51,10 @@ export default function Preview() {
 
   const values = watch();
 
-  const isExistingInvoice = savedInvoices.some(
-    (invoice: InvoiceType) =>
-      invoice.details.invoiceNumber === values.details.invoiceNumber,
+  const existingInvoiceIndex = savedInvoices.findIndex(
+    (invoice: InvoiceType) => {
+      return invoice.details.invoiceNumber === formValues.details.invoiceNumber;
+    },
   );
 
   return (
@@ -87,8 +89,8 @@ export default function Preview() {
         )}
         <div
           className={cn(
-            "mb-5 mt-1 rounded-xl",
-            invoicePdf.size > 0 && !isMobile ? "border" : "",
+            "mb-6 mt-1 rounded-xl border",
+            invoicePdf.size > 0 && !isMobile ? "" : "mx-6",
           )}
         >
           {invoicePdf.size > 0 ? (
@@ -139,14 +141,14 @@ export default function Preview() {
                 onClick={saveInvoice}
                 size="sm"
                 variant={"outline"}
-                disabled={isExistingInvoice}
+                disabled={existingInvoiceIndex > -1}
               >
-                {isExistingInvoice ? (
+                {existingInvoiceIndex > -1 ? (
                   <BookmarkCheck className="h-5 w-5" />
                 ) : (
                   <Bookmark className="h-5 w-5" />
                 )}
-                {isExistingInvoice ? "Saved" : "Save"}
+                {existingInvoiceIndex > -1 ? "Saved" : "Save"}
               </BaseButton>
               <BaseButton
                 tooltipLabel="Print invoice"

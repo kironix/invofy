@@ -15,7 +15,7 @@ export default function InvoiceTemplate({ data }: InvoiceTemplateProps) {
   return areAllFieldsEmpty ? (
     <FinalInvoicePdf data={data} />
   ) : (
-    <div className="flex min-h-[60rem] flex-col items-center justify-center gap-5 bg-muted p-4 sm:p-10">
+    <div className="flex min-h-[60rem] flex-col items-center justify-center gap-5 rounded-xl bg-muted p-4 sm:p-10">
       <CircleAlert size={100} className="text-destructive" />
       <h1 className="text-balance text-center font-semibold text-muted-foreground">
         Please fill in all the required fields to generate the invoice.

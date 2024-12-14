@@ -21,6 +21,7 @@ import React, {
 import { useFormContext } from "react-hook-form";
 
 const defaultInvoiceContext = {
+  formValues: {} as InvoiceType,
   invoicePdf: new Blob(),
   invoicePdfLoading: false,
   savedInvoices: [] as InvoiceType[],
@@ -255,6 +256,7 @@ export const InvoiceContextProvider = ({
   return (
     <InvoiceContext.Provider
       value={{
+        formValues: getValues(),
         invoicePdf,
         invoicePdfLoading,
         savedInvoices,
