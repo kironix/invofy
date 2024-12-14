@@ -63,7 +63,7 @@ export default function Preview({
     if (pdfUrl) {
       const link = document.createElement("a");
       link.href = pdfUrl;
-      link.download = "invoice.pdf";
+      link.download = `invoice-${watch.details.invoiceNumber}.pdf`;
       link.click();
     }
   };
