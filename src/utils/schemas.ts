@@ -1,13 +1,7 @@
-import { z } from "zod";
-
-// Helpers
 import { formatNumberWithCommas } from "@/utils/helpers";
+import { z } from "zod";
 import { templates } from "./variables";
 
-// Variables
-
-// TODO: Refactor some of the validators. Ex: name and zipCode or address and country have same rules
-// Field Validators
 const fieldValidators = {
   name: z
     .string()
@@ -47,7 +41,9 @@ const fieldValidators = {
   // templateName
   templateName: z.string().refine(
     (value) => {
-      return templates.some((template) => template.value === value);
+      return (Object.values(templates) as templates[]).includes(
+        value as templates,
+      );
     },
     { message: "Invalid template name" },
   ),

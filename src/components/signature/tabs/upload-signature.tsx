@@ -31,7 +31,7 @@ export default function UploadSignature({
             uploadSignatureImg ? "cursor-default" : "cursor-pointer",
           )}
         >
-          <p className="flex h-full w-full items-center justify-center text-sm font-medium text-muted-foreground">
+          <div className="flex h-full w-full items-center justify-center text-sm font-medium text-muted-foreground">
             {uploadSignatureImg ? (
               <Image
                 src={uploadSignatureImg}
@@ -48,7 +48,7 @@ export default function UploadSignature({
                 </span>
               </p>
             )}
-          </p>
+          </div>
           <input
             ref={uploadSignatureRef}
             type="file"

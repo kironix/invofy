@@ -6,6 +6,7 @@ import { useInvoiceContext } from "@/contexts/invoice-context";
 import { InvoiceType } from "@/types";
 import { formatNumberWithCommas } from "@/utils/helpers";
 import { format } from "date-fns";
+import { useTranslations } from "next-intl";
 import React from "react";
 import { useFormContext } from "react-hook-form";
 
@@ -16,6 +17,8 @@ type SavedInvoicesListProps = {
 export default function SavedInvoicesList({
   setModalState,
 }: SavedInvoicesListProps) {
+  const t = useTranslations("form.preview.loadInvoice");
+
   const { savedInvoices, onFormSubmit, deleteInvoice } = useInvoiceContext();
   const { reset } = useFormContext<InvoiceType>();
 
@@ -88,7 +91,7 @@ export default function SavedInvoicesList({
                     setModalState(false);
                   }}
                 >
-                  Load
+                  {t("actions.load")}
                 </Button>
                 <Button
                   type="button"
@@ -99,7 +102,7 @@ export default function SavedInvoicesList({
                     setModalState(false);
                   }}
                 >
-                  Load & Generate
+                  {t("actions.loadAndGenerate")}
                 </Button>
                 <Button
                   type="button"
@@ -108,7 +111,7 @@ export default function SavedInvoicesList({
                   onClick={() => deleteInvoice(idx)}
                   className="col-span-full md:col-span-1"
                 >
-                  Delete
+                  {t("actions.remove")}
                 </Button>
               </div>
             </CardContent>

@@ -8,7 +8,15 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useSignatureContext } from "@/contexts/signature-context";
+import { cn } from "@/lib/utils";
 import { InvoiceType, SignatureTabs } from "@/types";
+import {
+  alexBrush,
+  dancingScript,
+  greatVibes,
+  outfit,
+  parisienne,
+} from "@/utils/fonts";
 import { isDataUrl } from "@/utils/helpers";
 import { FileSignature } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -111,11 +119,21 @@ export default function SignatureModal() {
                 className="rounded-md border border-black bg-white hover:border-blue-500"
                 src={signature}
                 width={300}
-                alt=""
+                alt="Signature"
               />
             ) : signature && typedSignature ? (
-              <div className="flex w-[300px] items-center justify-center">
+              <div
+                className={cn(
+                  "flex w-[300px] items-center justify-center rounded-md border",
+                  outfit.className,
+                  dancingScript.variable,
+                  parisienne.variable,
+                  greatVibes.className,
+                  alexBrush.variable,
+                )}
+              >
                 <p
+                  className="text-center"
                   style={{
                     fontFamily: selectedFont.variable,
                     fontSize: 55,

@@ -1,16 +1,30 @@
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { InvoiceType } from "@/types";
-import { templates } from "@/utils/variables";
+import { InvoiceType, TemplateType } from "@/types";
+import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 
 export default function InvoiceTemplateSelector() {
+  const t = useTranslations("form.steps.invoiceDetails");
   const { watch, setValue } = useFormContext<InvoiceType>();
+
+  const templates: TemplateType[] = [
+    {
+      value: "invoice01",
+      label: t("invoiceTemplate.templates.templateOne.label"),
+      description: t("invoiceTemplate.templates.templateOne.description"),
+    },
+    {
+      value: "invoice02",
+      label: t("invoiceTemplate.templates.templateTwo.label"),
+      description: t("invoiceTemplate.templates.templateTwo.description"),
+    },
+  ];
 
   return (
     <div className="space-y-2">
-      <Label>Invoice Template</Label>
+      <Label>{t("invoiceTemplate.label")}</Label>
       <RadioGroup
         value={watch("details.templateName")}
         onValueChange={(value) => setValue("details.templateName", value)}
@@ -33,7 +47,11 @@ export default function InvoiceTemplateSelector() {
                 className="flex items-center gap-2"
               >
                 {template.label}
-                {i === 0 && <Badge variant="secondary">Default</Badge>}
+                {i === 0 && (
+                  <Badge variant="secondary">
+                    {t("invoiceTemplate.isDefault")}
+                  </Badge>
+                )}
               </Label>
               <p id={template.value} className="text-xs text-muted-foreground">
                 {template.description}

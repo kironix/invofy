@@ -20,7 +20,7 @@ export default function FinalInvoicePdf({ data }: FinalInvoicePdfProps) {
           <h2
             className={cn(
               "text-2xl font-semibold text-gray-800 md:text-3xl",
-              details.templateName === templates[0].value ? "hidden" : "",
+              details.templateName === templates.INVOICE_ONE ? "hidden" : "",
             )}
           >
             # Invoice
@@ -28,7 +28,7 @@ export default function FinalInvoicePdf({ data }: FinalInvoicePdfProps) {
           <span
             className={cn(
               "mt-1 block text-gray-500",
-              details.templateName === templates[0].value ? "hidden" : "",
+              details.templateName === templates.INVOICE_ONE ? "hidden" : "",
             )}
           >
             {details.invoiceNumber}
@@ -49,7 +49,7 @@ export default function FinalInvoicePdf({ data }: FinalInvoicePdfProps) {
           <h2
             className={cn(
               "text-2xl font-semibold text-gray-800 md:text-3xl",
-              details.templateName === templates[0].value ? "" : "hidden",
+              details.templateName === templates.INVOICE_ONE ? "" : "hidden",
             )}
           >
             Invoice #
@@ -57,7 +57,7 @@ export default function FinalInvoicePdf({ data }: FinalInvoicePdfProps) {
           <span
             className={cn(
               "mt-1 block text-gray-500",
-              details.templateName === templates[0].value ? "" : "hidden",
+              details.templateName === templates.INVOICE_ONE ? "" : "hidden",
             )}
           >
             {details.invoiceNumber}
@@ -176,7 +176,7 @@ export default function FinalInvoicePdf({ data }: FinalInvoicePdfProps) {
         <div
           className={cn(
             "space-y-2 sm:text-right",
-            details.templateName === templates[0].value
+            details.templateName === templates.INVOICE_ONE
               ? ""
               : "w-full max-w-2xl",
           )}

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { useExportInvoice } from "@/hooks/use-export-invoice";
 import { ExportTypes, InvoiceType } from "@/types";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 type InvoiceExportModalType = {
@@ -22,6 +23,8 @@ export default function InvoiceExportModal({
   children,
   values,
 }: InvoiceExportModalType) {
+  const t = useTranslations("form.preview");
+
   const [open, setOpen] = useState(false);
 
   const { exportInvoice, isLoading } = useExportInvoice();
@@ -35,39 +38,37 @@ export default function InvoiceExportModal({
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Export the invoice</DialogTitle>
-          <DialogDescription>
-            Please select export option for your invoice
-          </DialogDescription>
+          <DialogTitle>{t("exportModal.title")}</DialogTitle>
+          <DialogDescription>{t("exportModal.description")}</DialogDescription>
         </DialogHeader>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Button
             variant="outline"
             disabled={isLoading}
             onClick={() => exportInvoiceAs(ExportTypes.JSON)}
           >
-            Export as JSON
+            {t("exportModal.options.json")}
           </Button>
           <Button
             variant="outline"
             disabled={isLoading}
             onClick={() => exportInvoiceAs(ExportTypes.CSV)}
           >
-            Export as CSV
+            {t("exportModal.options.csv")}
           </Button>
           <Button
             variant="outline"
             disabled={isLoading}
             onClick={() => exportInvoiceAs(ExportTypes.XML)}
           >
-            Export as XML
+            {t("exportModal.options.xml")}
           </Button>
           <Button
             variant="outline"
             disabled={isLoading}
             onClick={() => exportInvoiceAs(ExportTypes.XLSX)}
           >
-            Export as XLSX
+            {t("exportModal.options.xlsx")}
           </Button>
         </div>
       </DialogContent>

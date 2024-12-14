@@ -30,7 +30,7 @@ export default function Summary() {
               setValue("details.signature.data", "");
             }}
           >
-            <Trash /> Remove
+            <Trash /> {t("remove")}
           </BaseButton>
         )}
       </div>

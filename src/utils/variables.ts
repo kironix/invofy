@@ -1,4 +1,4 @@
-import { SignatureColor, SignatureFont, TemplateType } from "@/types";
+import { SignatureColor, SignatureFont } from "@/types";
 
 export const ENV = process.env.NODE_ENV;
 
@@ -48,20 +48,10 @@ export const SIGNATURE_FONTS: SignatureFont[] = [
   },
 ];
 
-export const templates: TemplateType[] = [
-  {
-    value: "invoice01",
-    label: "Invoice 01",
-    description:
-      "In this template, invoice number will be displayed at the right side and sender details will be displayed at the left side.",
-  },
-  {
-    value: "invoice02",
-    label: "Invoice 02",
-    description:
-      "In this template, invoice number will be displayed at the left side and sender details will be displayed at the below of the invoice number.",
-  },
-];
+export enum templates {
+  INVOICE_ONE = "invoice01",
+  INVOICE_TWO = "invoice02",
+}
 
 export const FORM_DEFAULT_VALUES = {
   sender: {
@@ -119,7 +109,7 @@ export const FORM_DEFAULT_VALUES = {
     additionalNotes: "",
     paymentTerms: "",
     totalAmountInWords: "",
-    templateName: templates[0].value,
+    templateName: templates.INVOICE_ONE,
   },
 };
 
@@ -198,6 +188,6 @@ export const FORM_FILL_VALUES = {
     subTotal: "850",
     totalAmount: "850",
     totalAmountInWords: "Eight Hundred Fifty",
-    templateName: templates[0].value,
+    templateName: templates.INVOICE_ONE,
   },
 };

@@ -63,7 +63,7 @@
         "city": "City",
         "country": "Country",
         "email": "Email",
-        "phone": "Phone",
+        "phone": "Phone Number",
         "sender": "Sender",
         "receiver": "Receiver"
       },
@@ -71,7 +71,7 @@
         "heading": "Invoice Details",
         "invoiceLogo": {
           "label": "Invoice Logo",
-          "placeholder": "Click to upload image"
+          "placeholder": "Click to add image"
         },
         "invoiceNumber": "Invoice Number",
         "issuedDate": "Issue Date",
@@ -79,6 +79,21 @@
         "currency": {
           "label": "Currency",
           "placeholder": "Select a currency"
+        },
+        "invoiceTemplate": {
+          "label": "Invoice Template",
+          "placeholder": "Select a template",
+          "isDefault": "Default",
+          "templates": {
+            "templateOne": {
+              "label": "Invoice 01",
+              "description": "In this template, invoice number will be displayed at the right side and sender details will be displayed at the left side."
+            },
+            "templateTwo": {
+              "label": "Invoice 02",
+              "description": "In this template, invoice number will be displayed at the left side and sender details will be displayed at the below of the invoice number."
+            }
+          }
         }
       },
       "lineItems": {
@@ -117,7 +132,54 @@
         "totalAmount": "Total Amount",
         "includeTotalInWords": "Include Total in Words?",
         "yes": "Yes",
-        "no": "No"
+        "no": "No",
+        "remove": "Remove"
+      }
+    },
+    "preview": {
+      "liveTitle": "Preview",
+      "liveDescription": "This is how your invoice will look like",
+      "finalTitle": "Final Invoice",
+      "finalDescription": "This is how your final invoice will look like",
+      "backToLive": "Back to Live Preview",
+      "actions": {
+        "generate": "Generate PDF",
+        "generating": "Generating PDF...",
+        "load": "Load Invoice",
+        "export": "Export Invoice",
+        "new": "New Invoice",
+        "preview": "Preview",
+        "download": "Download",
+        "print": "Print",
+        "save": "Save",
+        "saved": "Saved"
+      },
+      "info": {
+        "one": "PDF will be removed once you refresh the page",
+        "two": "If PDF is not generated, please try again or check your internet connection"
+      },
+      "warning": {
+        "title": "Generated PDF Preview is not available on mobile devices due to browser restrictions..!",
+        "description": "But you can download the PDF and view it on your device."
+      },
+      "exportModal": {
+        "title": "Export Invoice",
+        "description": "Please select export option for your invoice",
+        "options": {
+          "json": "Export as JSON",
+          "csv": "Export as CSV",
+          "xml": "Export as XML",
+          "xlsx": "Export as XLSX"
+        }
+      },
+      "loadInvoice": {
+        "title": "Saved Invoices",
+        "description": "You have {count, plural, one {# saved invoice} other {# saved invoices}}",
+        "actions": {
+          "load": "Load",
+          "loadAndGenerate": "Load & Generate",
+          "remove": "Remove"
+        }
       }
     }
   }

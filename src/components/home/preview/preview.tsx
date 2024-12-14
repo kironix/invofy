@@ -3,6 +3,7 @@
 import BaseButton from "@/components/base-button";
 import InvoiceExportModal from "@/components/modals/invoice-export-modal";
 import InvoiceLoaderModal from "@/components/modals/invoice-loader-modal";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -28,6 +29,7 @@ import {
   Printer,
   Upload,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
 import InvoiceTemplate from "./invoice-template";
 import PdfViewer from "./pdf-viewer";
@@ -46,6 +48,8 @@ export default function Preview() {
     areAllFieldsEmpty,
   } = useInvoiceContext();
 
+  const t = useTranslations("form.preview");
+
   const isMobile = useIsMobile();
   const { watch, reset } = useFormContext<InvoiceType>();
 
@@ -61,54 +65,44 @@ export default function Preview() {
     <Card className="h-fit">
       <CardHeader>
         <CardTitle>
-          {invoicePdf.size > 0 ? "Final Invoice" : "Preview"}
+          {invoicePdf.size > 0 ? t("finalTitle") : t("liveTitle")}
         </CardTitle>
         <CardDescription>
-          {invoicePdf.size > 0
-            ? "This is how your final invoice looks like"
-            : "This is how your invoice will look like"}
+          {invoicePdf.size > 0 ? t("finalDescription") : t("liveDescription")}
         </CardDescription>
       </CardHeader>
       <CardContent
         className={cn(invoicePdf.size > 0 && !isMobile ? "" : "p-0")}
       >
         {invoicePdf.size > 0 && (
-          <BaseButton
+          <Button
             variant={"link"}
-            tooltipLabel="Back to live preview"
             size="sm"
             onClick={removeFinalPdf}
             className={cn(
-              "mb-3",
+              "mb-3 pl-0",
               invoicePdf.size > 0 && !isMobile ? "" : "p-6",
             )}
           >
             <MoveLeft className="h-5 w-5" />
-            Back to Live Preview
-          </BaseButton>
+            {t("backToLive")}
+          </Button>
         )}
         <div
           className={cn(
-            "mb-6 mt-1 rounded-xl border",
-            invoicePdf.size > 0 && !isMobile ? "" : "mx-6",
+            "mb-6 mt-1",
+            invoicePdf.size > 0 ? "" : "mx-6 rounded-xl border",
           )}
         >
           {invoicePdf.size > 0 ? (
-            <>
-              {isMobile ? (
-                <div className="flex min-h-[25rem] flex-col items-center justify-center gap-4 text-balance text-center">
-                  <h2 className="font-bold">
-                    Generated PDF Preview is not available on mobile devices due
-                    to browser restrictions..! 📱
-                  </h2>
-                  <p className="text-sm">
-                    But you can download the PDF and view it on your device 📄
-                  </p>
-                </div>
-              ) : (
-                <PdfViewer invoicePdf={invoicePdf} />
-              )}
-            </>
+            isMobile ? (
+              <div className="flex min-h-[25rem] flex-col items-center justify-center gap-4 text-balance text-center">
+                <h2 className="font-bold">{t("warning.title")} 📱</h2>
+                <p className="text-sm">{t("warning.description")} 📄</p>
+              </div>
+            ) : (
+              <PdfViewer invoicePdf={invoicePdf} />
+            )
           ) : (
             <InvoiceTemplate data={values} />
           )}
@@ -125,7 +119,7 @@ export default function Preview() {
                 variant={"outline"}
               >
                 <Eye className="h-5 w-5" />
-                Preview
+                {t("actions.preview")}
               </BaseButton>
               <BaseButton
                 tooltipLabel="Download invoice PDF"
@@ -134,7 +128,7 @@ export default function Preview() {
                 variant={"outline"}
               >
                 <DownloadCloudIcon className="h-5 w-5" />
-                Download
+                {t("actions.download")}
               </BaseButton>
               <BaseButton
                 tooltipLabel="Save invoice"
@@ -148,7 +142,9 @@ export default function Preview() {
                 ) : (
                   <Bookmark className="h-5 w-5" />
                 )}
-                {existingInvoiceIndex > -1 ? "Saved" : "Save"}
+                {existingInvoiceIndex > -1
+                  ? t("actions.saved")
+                  : t("actions.save")}
               </BaseButton>
               <BaseButton
                 tooltipLabel="Print invoice"
@@ -158,7 +154,7 @@ export default function Preview() {
                 className={cn(isMobile && "hidden")}
               >
                 <Printer className="h-5 w-5" />
-                Print
+                {t("actions.print")}
               </BaseButton>
             </>
           ) : (
@@ -169,7 +165,7 @@ export default function Preview() {
                   variant="outline"
                   type="button"
                 >
-                  <FileInput /> Load Invoice
+                  <FileInput /> {t("actions.load")}
                 </BaseButton>
               </InvoiceLoaderModal>
               <InvoiceExportModal values={values}>
@@ -179,7 +175,7 @@ export default function Preview() {
                   type="button"
                   disabled={!areAllFieldsEmpty}
                 >
-                  <Upload /> Export Invoice
+                  <Upload /> {t("actions.export")}
                 </BaseButton>
               </InvoiceExportModal>
               {ENV === "production" && (
@@ -189,7 +185,7 @@ export default function Preview() {
                   type="reset"
                   onClick={() => reset()}
                 >
-                  <FilePlus2 /> New Invoice
+                  <FilePlus2 /> {t("actions.new")}
                 </BaseButton>
               )}
               <BaseButton
@@ -199,19 +195,15 @@ export default function Preview() {
                 tooltipLabel="Generate PDF from invoice"
                 disabled={!areAllFieldsEmpty}
               >
-                <FileOutput /> Generate PDF
+                <FileOutput /> {t("actions.generate")}
               </BaseButton>
             </>
           )}
         </div>
         {invoicePdf.size > 0 && (
           <div className="text-left">
-            <p className="text-xs text-muted-foreground">
-              * PDF will be removed once you refresh the page
-            </p>
-            <p className="text-xs text-muted-foreground">
-              * If PDF is not generated, please try again or check your internet
-            </p>
+            <p className="text-xs text-muted-foreground">* {t("info.one")}</p>
+            <p className="text-xs text-muted-foreground">* {t("info.two")}</p>
           </div>
         )}
       </CardFooter>
