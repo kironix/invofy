@@ -48,6 +48,10 @@ export const SIGNATURE_FONTS: SignatureFont[] = [
   },
 ];
 
+export const formatNumber = (number: number, locale: string) => {
+  return new Intl.NumberFormat(locale, { useGrouping: false }).format(number);
+};
+
 export enum templates {
   INVOICE_ONE = "invoice01",
   INVOICE_TWO = "invoice02",

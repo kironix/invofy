@@ -9,14 +9,77 @@
     "keywords": "invoice, generator, freelancers, small businesses, professional, create, send, seconds",
     "author": "Toufiq Hasan Kiron"
   },
-  "IndexPage": {
+  "SiteInfo": {
     "title": "Invofy",
+    "heading": "A modern invoice generator for freelancers and small businesses.",
     "description": "Invofy is a modern invoice generator for freelancers and small businesses. Create and send professional invoices in seconds.",
-    "generateInvoice": "Generate Invoice"
+    "generateInvoice": "Generate Invoice",
+    "getStarted": "Get Started",
+    "hero": {
+      "title": "Streamline Your Invoicing",
+      "titles": {
+        "one": "Process",
+        "two": "Workflow",
+        "three": "Efficiency",
+        "four": "Management",
+        "five": "Solutions"
+      },
+      "description": "It's a modern invoice generator for freelancers and small businesses. Create and send professional invoices in seconds. It's free! No sign-up required. Just click the button below to get started.",
+      "badge": "Get Started Now",
+      "getStarted": "Get Started"
+    },
+    "features": {
+      "title": "Something new!",
+      "description": "Create and send professional invoices in seconds",
+      "one": {
+        "title": "Easy to use",
+        "description": "Create and send professional invoices in seconds"
+      },
+      "two": {
+        "title": "Customize",
+        "description": "Customize your invoice with your logo and color"
+      },
+      "three": {
+        "title": "Save",
+        "description": "Save your invoices for later use"
+      },
+      "four": {
+        "title": "Export",
+        "description": "Export your invoices as PDF, JSON, CSV, XML, and XLSX"
+      },
+      "five": {
+        "title": "Share",
+        "description": "Share your invoices with your clients via email"
+      },
+      "six": {
+        "title": "Print",
+        "description": "Print your invoices with a single click of a button"
+      },
+      "badge": "Get Started"
+    },
+    "cta": {
+      "title": "Ready to get started?",
+      "description": "Create and send professional invoices in seconds with Invofy. It's free! No sign-up required. Just click the button below to get started.",
+      "button": "Generate Invoice",
+      "badge": "Get Started"
+    },
+    "footer": {
+      "description": "© {year} Invofy. All rights reserved.",
+      "developer": "Developed by <website>{author}</website>",
+      "author": "Toufiq Hasan Kiron"
+    }
   },
-  "LocaleSwitcher": {
-    "label": "Change language",
-    "locale": "{locale, select, bn {🇧🇩 বাংলা} en {🇺🇸 English} other {Unknown}}"
+  "ConfigSetting": {
+    "title": "Settings",
+    "description": "Configure your settings here",
+    "localeSwitcher": {
+      "label": "Change language",
+      "locale": "{locale, select, bn {🇧🇩 বাংলা} en {🇺🇸 English} other {Unknown}}"
+    },
+    "themeSwitcher": {
+      "label": "Change theme",
+      "theme": "{theme, select, light {Light} dark {Dark} other {Unknown}}"
+    }
   },
   "NotFoundPage": {
     "description": "Please double-check the browser address bar or use the navigation to go to a known page.",
@@ -30,26 +93,11 @@
     "description": "Generate Invoice",
     "newInvBadge": "New Invoice",
     "wizard": {
-      "fromAndTo": {
-        "name": "From & To",
-        "step": "1"
-      },
-      "invoiceDetails": {
-        "name": "Invoice Details",
-        "step": "2"
-      },
-      "lineItems": {
-        "name": "Line Items",
-        "step": "3"
-      },
-      "paymentInfo": {
-        "name": "Payment Info",
-        "step": "4"
-      },
-      "summary": {
-        "name": "Summary",
-        "step": "5"
-      },
+      "fromAndTo": "From & To",
+      "invoiceDetails": "Invoice Details",
+      "lineItems": "Line Items",
+      "paymentInfo": "Payment Info",
+      "summary": "Summary",
       "next": "Next",
       "prev": "Prev"
     },

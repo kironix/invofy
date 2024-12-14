@@ -10,8 +10,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { formatNumber } from "@/utils/variables";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import FromTo from "./forms/from-to";
 import InvoiceDetails from "./forms/invoice-details";
@@ -21,31 +22,27 @@ import Summary from "./forms/summary";
 
 export default function Editor() {
   const t = useTranslations("form");
+  const locale = useLocale();
 
   const tabs = [
     {
-      step: t("wizard.fromAndTo.step"),
-      label: t("wizard.fromAndTo.name"),
+      label: t("wizard.fromAndTo"),
       value: "fromAndTo",
     },
     {
-      step: t("wizard.invoiceDetails.step"),
-      label: t("wizard.invoiceDetails.name"),
+      label: t("wizard.invoiceDetails"),
       value: "invoiceDetails",
     },
     {
-      step: t("wizard.lineItems.step"),
-      label: t("wizard.lineItems.name"),
+      label: t("wizard.lineItems"),
       value: "lineItems",
     },
     {
-      step: t("wizard.paymentInfo.step"),
-      label: t("wizard.paymentInfo.name"),
+      label: t("wizard.paymentInfo"),
       value: "paymentInfo",
     },
     {
-      step: t("wizard.summary.step"),
-      label: t("wizard.summary.name"),
+      label: t("wizard.summary"),
       value: "summary",
     },
   ];
@@ -85,7 +82,7 @@ export default function Editor() {
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap items-center gap-2">
-          {tabs.map((tab) => (
+          {tabs.map((tab, i) => (
             <Button
               key={tab.value}
               type="button"
@@ -93,7 +90,7 @@ export default function Editor() {
               size="sm"
               onClick={() => setActiveTab(tab)}
             >
-              {tab.step}. {tab.label}
+              {formatNumber(i + 1, locale)}. {tab.label}
             </Button>
           ))}
         </div>

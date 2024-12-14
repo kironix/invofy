@@ -32,9 +32,7 @@ export default function LocaleSwitcherSelect({
     const nextLocale = value as Locale;
     startTransition(() => {
       router.replace(
-        // @ts-expect-error -- TypeScript will validate that only known `params`
-        // are used in combination with a given `pathname`. Since the two will
-        // always match for the current route, we can skip runtime checks.
+        // @ts-expect-error
         { pathname, params },
         { locale: nextLocale },
       );
@@ -43,18 +41,15 @@ export default function LocaleSwitcherSelect({
 
   return (
     <Label
-      className={cn(
-        "relative text-gray-400",
-        isPending && "transition-opacity [&:disabled]:opacity-30",
-      )}
+      className={cn(isPending && "transition-opacity [&:disabled]:opacity-30")}
     >
-      <p className="sr-only">{label}</p>
+      {label}
       <Select
         defaultValue={defaultValue}
         disabled={isPending}
         onValueChange={onSelectChange}
       >
-        <SelectTrigger className="w-[135px]">
+        <SelectTrigger className="mt-1.5 w-full">
           <SelectValue placeholder="Change Language" />
         </SelectTrigger>
         <SelectContent>{children}</SelectContent>

@@ -5,10 +5,7 @@ import { defineRouting } from "next-intl/routing";
 export const routing = defineRouting({
   locales: Object.values(LOCALES).map((locale) => locale.code),
   defaultLocale: Object.values(LOCALES)[0].code,
-  pathnames: {
-    "/": "/",
-    "/generate": "/generate",
-  },
+  pathnames: {} as Record<string, string>,
 });
 
 export type Pathnames = keyof typeof routing.pathnames;
