@@ -1,24 +1,21 @@
 "use client";
 
-import BaseButton from "@/components/base-button";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { formatNumber } from "@/utils/variables";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Wizard } from "react-use-wizard";
 import FromTo from "./forms/from-to";
 import InvoiceDetails from "./forms/invoice-details";
 import LineItems from "./forms/line-items";
 import PaymentInfo from "./forms/payment-info";
 import Summary from "./forms/summary";
+import WizardStep from "./wizard/wizard-step";
 
 export default function Editor() {
   const t = useTranslations("form");
@@ -81,52 +78,26 @@ export default function Editor() {
         <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-wrap items-center gap-2">
-          {tabs.map((tab, i) => (
-            <Button
-              key={tab.value}
-              type="button"
-              variant={activeTab.value === tab.value ? "default" : "outline"}
-              size="sm"
-              onClick={() => setActiveTab(tab)}
-            >
-              {formatNumber(i + 1, locale)}. {tab.label}
-            </Button>
-          ))}
-        </div>
-        <div className="mt-8">
-          {activeTab.value === "fromAndTo" && <FromTo />}
-          {activeTab.value === "invoiceDetails" && <InvoiceDetails />}
-          {activeTab.value === "lineItems" && <LineItems />}
-          {activeTab.value === "paymentInfo" && <PaymentInfo />}
-          {activeTab.value === "summary" && <Summary />}
+        <div className="space-y-8">
+          <Wizard>
+            <WizardStep>
+              <FromTo />
+            </WizardStep>
+            <WizardStep>
+              <InvoiceDetails />
+            </WizardStep>
+            <WizardStep>
+              <LineItems />
+            </WizardStep>
+            <WizardStep>
+              <PaymentInfo />
+            </WizardStep>
+            <WizardStep>
+              <Summary />
+            </WizardStep>
+          </Wizard>
         </div>
       </CardContent>
-      <CardFooter className="flex justify-end gap-2">
-        <BaseButton
-          type="button"
-          tooltipLabel="Previous tab"
-          size="sm"
-          onClick={handlePreviousTab}
-          disabled={
-            tabs.findIndex((tab) => tab.value === activeTab.value) === 0
-          }
-        >
-          <ChevronLeft /> {t("wizard.prev")}
-        </BaseButton>
-        <BaseButton
-          type="button"
-          tooltipLabel="Next tab"
-          size="sm"
-          onClick={handleNextTab}
-          disabled={
-            tabs.findIndex((tab) => tab.value === activeTab.value) ===
-            tabs.length - 1
-          }
-        >
-          {t("wizard.next")} <ChevronRight />
-        </BaseButton>
-      </CardFooter>
     </Card>
   );
 }

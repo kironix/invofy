@@ -1,5 +1,5 @@
 import ConfigSetting from "@/components/config-setting";
-import InvoiceGenerator from "@/components/home/invoice-generator";
+import InvoiceGenerator from "@/components/generator/invoice-generator";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 

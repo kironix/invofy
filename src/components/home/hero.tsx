@@ -1,11 +1,12 @@
 "use client";
 
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Link } from "@/i18n/routing";
 import { motion } from "framer-motion";
 import { MoveRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
+import { Badge } from "../ui/badge";
 
 export default function Hero() {
   const t = useTranslations("SiteInfo.hero");
@@ -38,9 +39,9 @@ export default function Hero() {
       <div className="container mx-auto">
         <div className="flex flex-col items-center justify-center gap-8 py-20 lg:py-40">
           <div>
-            <Button variant="secondary" size="sm" className="gap-4">
+            <Badge variant="secondary" className="gap-4 px-3 py-1.5">
               {t("badge")} <MoveRight className="h-4 w-4" />
-            </Button>
+            </Badge>
           </div>
           <div className="flex flex-col gap-4">
             <h1 className="font-regular max-w-2xl text-center text-5xl tracking-tighter md:text-7xl">

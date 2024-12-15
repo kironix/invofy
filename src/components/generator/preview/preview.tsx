@@ -16,7 +16,6 @@ import { useInvoiceContext } from "@/contexts/invoice-context";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { InvoiceType } from "@/types";
-import { ENV } from "@/utils/variables";
 import {
   Bookmark,
   BookmarkCheck,
@@ -178,16 +177,14 @@ export default function Preview() {
                   <Upload /> {t("actions.export")}
                 </BaseButton>
               </InvoiceExportModal>
-              {ENV === "production" && (
-                <BaseButton
-                  variant="outline"
-                  tooltipLabel="New Invoice (Clear all fields)"
-                  type="reset"
-                  onClick={() => reset()}
-                >
-                  <FilePlus2 /> {t("actions.new")}
-                </BaseButton>
-              )}
+              <BaseButton
+                variant="outline"
+                tooltipLabel="New Invoice (Clear all fields)"
+                type="reset"
+                onClick={() => reset()}
+              >
+                <FilePlus2 /> {t("actions.new")}
+              </BaseButton>
               <BaseButton
                 type="submit"
                 loading={invoicePdfLoading}

@@ -24,7 +24,7 @@ const Providers = ({ children }: ProvidersProps) => {
   });
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark">
+    <ThemeProvider attribute="class" defaultTheme="light">
       <TranslationProvider>
         <FormProvider {...form}>
           <InvoiceContextProvider>

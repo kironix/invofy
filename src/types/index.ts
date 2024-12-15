@@ -1,13 +1,7 @@
-// Zod
+import { InvoiceSchema, ItemSchema } from "@/utils/schemas";
+import { FieldPath, UseFormReturn } from "react-hook-form";
 import z from "zod";
 
-// RHF
-import { FieldPath, UseFormReturn } from "react-hook-form";
-
-// Zod schemas
-import { InvoiceSchema, ItemSchema } from "@/utils/schemas";
-
-// Form types
 export type InvoiceType = z.infer<typeof InvoiceSchema>;
 export type ItemType = z.infer<typeof ItemSchema>;
 export type FormType = UseFormReturn<InvoiceType>;
@@ -29,7 +23,6 @@ export type TemplateType = {
   description: string;
 };
 
-// Signature types
 export type SignatureColor = {
   name: string;
   label: string;
@@ -47,14 +40,12 @@ export enum SignatureTabs {
   UPLOAD = "upload",
 }
 
-// Wizard types
 export type WizardStepType = {
   id: number;
   label: string;
   isValid?: boolean;
 };
 
-// Export types
 export enum ExportTypes {
   JSON = "JSON",
   CSV = "CSV",
