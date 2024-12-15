@@ -35,6 +35,7 @@ export default function Editor() {
     } else {
       return t("newInvBadge");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [invoiceNumber]);
 
   return (

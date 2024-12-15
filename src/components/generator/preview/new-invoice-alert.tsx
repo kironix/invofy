@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 "use client";
 
 import {
@@ -17,7 +15,7 @@ import React, { useState } from "react";
 import { useFormContext } from "react-hook-form";
 
 interface NewInvoiceAlertProps {
-  children: React.ReactNode;
+  children: React.ReactElement<{ onClick?: () => void }>;
 }
 
 export default function NewInvoiceAlert({ children }: NewInvoiceAlertProps) {
@@ -59,9 +57,7 @@ export default function NewInvoiceAlert({ children }: NewInvoiceAlertProps) {
         </AlertDialogContent>
       </AlertDialog>
 
-      {React.cloneElement(children as React.ReactElement, {
-        onClick: handleNewInvoice,
-      })}
+      {React.cloneElement(children, { onClick: handleNewInvoice })}
     </>
   );
 }
