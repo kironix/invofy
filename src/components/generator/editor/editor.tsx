@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -7,8 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useMemo } from "react";
+import { useFormContext, useWatch } from "react-hook-form";
 import { Wizard } from "react-use-wizard";
 import FromTo from "./forms/from-to";
 import InvoiceDetails from "./forms/invoice-details";
@@ -19,62 +21,29 @@ import WizardStep from "./wizard/wizard-step";
 
 export default function Editor() {
   const t = useTranslations("form");
-  const locale = useLocale();
 
-  const tabs = [
-    {
-      label: t("wizard.fromAndTo"),
-      value: "fromAndTo",
-    },
-    {
-      label: t("wizard.invoiceDetails"),
-      value: "invoiceDetails",
-    },
-    {
-      label: t("wizard.lineItems"),
-      value: "lineItems",
-    },
-    {
-      label: t("wizard.paymentInfo"),
-      value: "paymentInfo",
-    },
-    {
-      label: t("wizard.summary"),
-      value: "summary",
-    },
-  ];
+  const { control } = useFormContext();
 
-  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]>(tabs[0]);
+  const invoiceNumber = useWatch({
+    name: "details.invoiceNumber",
+    control,
+  });
 
-  const handleNextTab = () => {
-    if (
-      tabs.findIndex((tab) => tab.value === activeTab.value) ===
-      tabs.length - 1
-    ) {
-      return;
+  const invoiceNumberLabel = useMemo(() => {
+    if (invoiceNumber) {
+      return `#${invoiceNumber}`;
+    } else {
+      return t("newInvBadge");
     }
-    const currentIndex = tabs.findIndex((tab) => tab.value === activeTab.value);
-    const nextIndex = currentIndex + 1;
-    if (nextIndex < tabs.length) {
-      setActiveTab(tabs[nextIndex]);
-    }
-  };
-
-  const handlePreviousTab = () => {
-    if (tabs.findIndex((tab) => tab.value === activeTab.value) === 0) {
-      return;
-    }
-    const currentIndex = tabs.findIndex((tab) => tab.value === activeTab.value);
-    const previousIndex = currentIndex - 1;
-    if (previousIndex >= 0) {
-      setActiveTab(tabs[previousIndex]);
-    }
-  };
+  }, [invoiceNumber]);
 
   return (
     <Card className="h-fit">
       <CardHeader>
-        <CardTitle>{t("title")}</CardTitle>
+        <div className="flex items-center gap-3">
+          <CardTitle>{t("title")}</CardTitle>
+          <Badge variant="secondary">{invoiceNumberLabel}</Badge>
+        </div>
         <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent>

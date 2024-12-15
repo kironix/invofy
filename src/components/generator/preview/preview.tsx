@@ -1,8 +1,5 @@
 "use client";
 
-import BaseButton from "@/components/base-button";
-import InvoiceExportModal from "@/components/modals/invoice-export-modal";
-import InvoiceLoaderModal from "@/components/modals/invoice-loader-modal";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,63 +13,46 @@ import { useInvoiceContext } from "@/contexts/invoice-context";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { InvoiceType } from "@/types";
-import {
-  Bookmark,
-  BookmarkCheck,
-  DownloadCloudIcon,
-  Eye,
-  FileInput,
-  FileOutput,
-  FilePlus2,
-  MoveLeft,
-  Printer,
-  Upload,
-} from "lucide-react";
+import { MoveLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useFormContext } from "react-hook-form";
+import Actions from "./actions";
 import InvoiceTemplate from "./invoice-template";
 import PdfViewer from "./pdf-viewer";
 
 export default function Preview() {
-  const {
-    formValues,
-    invoicePdf,
-    invoicePdfLoading,
-    saveInvoice,
-    previewPdfInTab,
-    printPdf,
-    savedInvoices,
-    removeFinalPdf,
-    downloadPdf,
-    areAllFieldsEmpty,
-  } = useInvoiceContext();
+  const { invoicePdf, removeFinalPdf } = useInvoiceContext();
 
   const t = useTranslations("form.preview");
-
   const isMobile = useIsMobile();
-  const { watch, reset } = useFormContext<InvoiceType>();
-
+  const { watch } = useFormContext<InvoiceType>();
   const values = watch();
-
-  const existingInvoiceIndex = savedInvoices.findIndex(
-    (invoice: InvoiceType) => {
-      return invoice.details.invoiceNumber === formValues.details.invoiceNumber;
-    },
-  );
 
   return (
     <Card className="h-fit">
       <CardHeader>
-        <CardTitle>
-          {invoicePdf.size > 0 ? t("finalTitle") : t("liveTitle")}
-        </CardTitle>
-        <CardDescription>
-          {invoicePdf.size > 0 ? t("finalDescription") : t("liveDescription")}
-        </CardDescription>
+        <CardTitle>{t("title")}</CardTitle>
+        <CardDescription>{t("description")}</CardDescription>
       </CardHeader>
       <CardContent
         className={cn(invoicePdf.size > 0 && !isMobile ? "" : "p-0")}
       >
+        <div className="px-6">
+          <Actions className="pb-12 pt-5" />
+        </div>
+        <div
+          className={cn(
+            "space-y-2 pb-6",
+            invoicePdf.size > 0 && !isMobile ? "" : "px-6",
+          )}
+        >
+          <p className="font-semibold leading-none tracking-tight">
+            {invoicePdf.size > 0 ? t("finalTitle") : t("liveTitle")}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            {invoicePdf.size > 0 ? t("finalDescription") : t("liveDescription")}
+          </p>
+        </div>
         {invoicePdf.size > 0 && (
           <Button
             variant={"link"}
@@ -107,103 +87,14 @@ export default function Preview() {
           )}
         </div>
       </CardContent>
-      <CardFooter className="flex w-full flex-col gap-6">
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {invoicePdf.size > 0 ? (
-            <>
-              <BaseButton
-                tooltipLabel="Preview invoice in new tab"
-                onClick={previewPdfInTab}
-                size="sm"
-                variant={"outline"}
-              >
-                <Eye className="h-5 w-5" />
-                {t("actions.preview")}
-              </BaseButton>
-              <BaseButton
-                tooltipLabel="Download invoice PDF"
-                onClick={downloadPdf}
-                size="sm"
-                variant={"outline"}
-              >
-                <DownloadCloudIcon className="h-5 w-5" />
-                {t("actions.download")}
-              </BaseButton>
-              <BaseButton
-                tooltipLabel="Save invoice"
-                onClick={saveInvoice}
-                size="sm"
-                variant={"outline"}
-                disabled={existingInvoiceIndex > -1}
-              >
-                {existingInvoiceIndex > -1 ? (
-                  <BookmarkCheck className="h-5 w-5" />
-                ) : (
-                  <Bookmark className="h-5 w-5" />
-                )}
-                {existingInvoiceIndex > -1
-                  ? t("actions.saved")
-                  : t("actions.save")}
-              </BaseButton>
-              <BaseButton
-                tooltipLabel="Print invoice"
-                onClick={printPdf}
-                size="sm"
-                variant={"outline"}
-                className={cn(isMobile && "hidden")}
-              >
-                <Printer className="h-5 w-5" />
-                {t("actions.print")}
-              </BaseButton>
-            </>
-          ) : (
-            <>
-              <InvoiceLoaderModal>
-                <BaseButton
-                  tooltipLabel="Load Invoice from file"
-                  variant="outline"
-                  type="button"
-                >
-                  <FileInput /> {t("actions.load")}
-                </BaseButton>
-              </InvoiceLoaderModal>
-              <InvoiceExportModal values={values}>
-                <BaseButton
-                  tooltipLabel="Export Invoice to file"
-                  variant="outline"
-                  type="button"
-                  disabled={!areAllFieldsEmpty}
-                >
-                  <Upload /> {t("actions.export")}
-                </BaseButton>
-              </InvoiceExportModal>
-              <BaseButton
-                variant="outline"
-                tooltipLabel="New Invoice (Clear all fields)"
-                type="reset"
-                onClick={() => reset()}
-              >
-                <FilePlus2 /> {t("actions.new")}
-              </BaseButton>
-              <BaseButton
-                type="submit"
-                loading={invoicePdfLoading}
-                loadingText={t("actions.generating")}
-                tooltipLabel="Generate PDF from invoice"
-                disabled={!areAllFieldsEmpty}
-              >
-                <FileOutput /> {t("actions.generate")}
-              </BaseButton>
-            </>
-          )}
-        </div>
-        {invoicePdf.size > 0 && (
+      {invoicePdf.size > 0 && (
+        <CardFooter>
           <div className="text-left">
             <p className="text-xs text-muted-foreground">* {t("info.one")}</p>
             <p className="text-xs text-muted-foreground">* {t("info.two")}</p>
           </div>
-        )}
-      </CardFooter>
+        </CardFooter>
+      )}
     </Card>
   );
 }

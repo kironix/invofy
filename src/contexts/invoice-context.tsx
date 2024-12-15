@@ -38,6 +38,7 @@ const defaultInvoiceContext = {
   sendPdfToMail: (email: string): Promise<void> => Promise.resolve(),
   exportInvoiceAs: (exportAs: ExportTypes) => {},
   areAllFieldsEmpty: false,
+  fillPercentage: 0,
 };
 
 export const InvoiceContext = createContext(defaultInvoiceContext);
@@ -254,6 +255,48 @@ export const InvoiceContextProvider = ({
     return !!values;
   }
 
+  function calculateFillPercentage(
+    values: any,
+    skipFields: string[] = [],
+  ): { filled: number; total: number } {
+    if (typeof values === "object" && values !== null) {
+      if (Array.isArray(values)) {
+        return values.reduce(
+          (acc, item) => {
+            const { filled, total } = calculateFillPercentage(item, skipFields);
+            return { filled: acc.filled + filled, total: acc.total + total };
+          },
+          { filled: 0, total: 0 },
+        );
+      } else {
+        return Object.entries(values).reduce(
+          (acc, [key, value]) => {
+            if (skipFields.includes(key)) return acc;
+            const { filled, total } = calculateFillPercentage(
+              value,
+              skipFields,
+            );
+            return { filled: acc.filled + filled, total: acc.total + total };
+          },
+          { filled: 0, total: 0 },
+        );
+      }
+    }
+
+    const isFilled =
+      (typeof values === "string" && values.trim() !== "") ||
+      (typeof values === "number" && values > 0) ||
+      (values instanceof Date && !isNaN(values.getTime())) ||
+      !!values;
+
+    return { filled: isFilled ? 1 : 0, total: 1 };
+  }
+
+  function getFillPercentage(values: any, skipFields: string[] = []): number {
+    const { filled, total } = calculateFillPercentage(values, skipFields);
+    return total > 0 ? (filled / total) * 100 : 100;
+  }
+
   return (
     <InvoiceContext.Provider
       value={{
@@ -274,6 +317,7 @@ export const InvoiceContextProvider = ({
         sendPdfToMail,
         exportInvoiceAs,
         areAllFieldsEmpty: areAllFieldsFilled(getValues(), skipFields),
+        fillPercentage: getFillPercentage(getValues(), skipFields),
       }}
     >
       {children}

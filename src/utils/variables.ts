@@ -1,6 +1,9 @@
 import { SignatureColor, SignatureFont } from "@/types";
 
-export const ENV = process.env.NODE_ENV;
+export const ENV = process.env.NEXT_PUBLIC_NODE_ENV;
+export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL!;
+export const NODEMAILER_EMAIL = process.env.NEXT_PUBLIC_NODEMAILER_EMAIL!;
+export const NODEMAILER_PW = process.env.NEXT_PUBLIC_NODEMAILER_PASSWORD!;
 
 export const GENERATE_PDF_API = "/api/invoice/generate";
 export const SEND_PDF_API = "/api/invoice/send";

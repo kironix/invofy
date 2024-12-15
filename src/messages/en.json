@@ -186,7 +186,9 @@
       }
     },
     "preview": {
-      "liveTitle": "Preview",
+      "title": "Actions",
+      "description": "Actions and preview",
+      "liveTitle": "Live Preview",
       "liveDescription": "This is how your invoice will look like",
       "finalTitle": "Final Invoice",
       "finalDescription": "This is how your final invoice will look like",
@@ -200,6 +202,7 @@
         "preview": "Preview",
         "download": "Download",
         "print": "Print",
+        "send": "Send to mail",
         "save": "Save",
         "saved": "Saved"
       },
@@ -229,7 +232,22 @@
           "loadAndGenerate": "Load & Generate",
           "remove": "Remove"
         }
+      },
+      "sendEmail": {
+        "title": "Send Invoice",
+        "description": "Please enter the email address to send the invoice",
+        "email": "Email",
+        "placeholder": "Enter email address",
+        "errors": {
+          "invalid": "Invalid email address",
+          "required": "Email is required"
+        },
+        "send": "Send Invoice",
+        "sending": "Sending..."
       }
+    },
+    "warnings": {
+      "fillAllFields": "Please fill in all the required fields to generate the invoice."
     }
   }
 }

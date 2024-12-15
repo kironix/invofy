@@ -12,6 +12,7 @@ const useToasts = () => {
       variant: "default",
       title: "Generated new invoice",
       description: "Successfully created a new invoice",
+      duration: 3000,
     });
   };
 
@@ -20,6 +21,7 @@ const useToasts = () => {
       variant: "default",
       title: "Your invoice has been generated!",
       description: "You can preview, download, or save it from the actions tab",
+      duration: 3000,
     });
   };
 
@@ -28,6 +30,7 @@ const useToasts = () => {
       variant: "default",
       title: "Saved Invoice",
       description: "Your invoice details are saved now",
+      duration: 3000,
     });
   };
 
@@ -36,6 +39,7 @@ const useToasts = () => {
       variant: "default",
       title: "Modified Invoice",
       description: "Successfully modified your invoice",
+      duration: 3000,
     });
   };
 
@@ -44,6 +48,7 @@ const useToasts = () => {
       variant: "default",
       title: "Email sent",
       description: "Your invoice has been sent to the specified email",
+      duration: 3000,
     });
   };
 
@@ -57,6 +62,7 @@ const useToasts = () => {
           Try again
         </ToastAction>
       ),
+      duration: 3000,
     });
   };
 
