@@ -32,15 +32,12 @@ export default function SendPdfEmail({ invoiceNumber }: SendPdfEmailProps) {
               <Heading className="leading-tight">
                 Thanks for using Invofy!
               </Heading>
-
               <Text>
                 We&lsquo;re pleased to inform you that your invoice{" "}
                 <b>#{invoiceNumber}</b> is ready for download. Please find the
                 attached PDF document.
               </Text>
-
               <Hr />
-
               <Text>
                 Best Regards,
                 <br />
