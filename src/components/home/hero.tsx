@@ -19,7 +19,7 @@ export default function Hero() {
       t("titles.four"),
       t("titles.five"),
     ],
-    [],
+    [t],
   );
 
   useEffect(() => {

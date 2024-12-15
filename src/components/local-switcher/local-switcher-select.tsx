@@ -32,7 +32,7 @@ export default function LocaleSwitcherSelect({
     const nextLocale = value as Locale;
     startTransition(() => {
       router.replace(
-        // @ts-expect-error
+        // @ts-expect-error locale is not in the type
         { pathname, params },
         { locale: nextLocale },
       );

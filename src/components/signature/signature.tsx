@@ -14,6 +14,7 @@ import {
 import { isDataUrl } from "@/utils/helpers";
 import { FileSignature } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import BaseButton from "../base-button";
@@ -99,7 +100,7 @@ export default function SignatureModal() {
         }
       }, 50);
     }
-  }, [open, activeTab]);
+  }, [open, activeTab, signatureData, signatureRef]);
 
   return (
     <div className="flex">
@@ -110,10 +111,11 @@ export default function SignatureModal() {
               {t("steps.summary.signature.heading")}
             </p>
             {signature && isDataUrl(signature) ? (
-              <img
+              <Image
                 className="rounded-md border border-black bg-white hover:border-blue-500"
                 src={signature}
                 width={300}
+                height={155}
                 alt="Signature"
               />
             ) : signature && typedSignature ? (

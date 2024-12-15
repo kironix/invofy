@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { NameType } from "@/types";
-import { FieldValues, useFormContext } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 
 interface FormInputProps {
   name: NameType;
@@ -16,7 +16,7 @@ interface FormInputProps {
   placeholder: string;
 }
 
-export default function FormInput<T extends FieldValues>({
+export default function FormInput({
   name,
   type = "text",
   label,

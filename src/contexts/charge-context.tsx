@@ -72,7 +72,6 @@ export const ChargesContextProvider = ({ children }: ChargesContextProps) => {
 
   const { discount, tax, shipping } = charges;
 
-  // Switch states. On/Off
   const [discountSwitch, setDiscountSwitch] = useState<boolean>(
     discount?.amount ? true : false,
   );
@@ -83,20 +82,15 @@ export const ChargesContextProvider = ({ children }: ChargesContextProps) => {
     shipping?.cost ? true : false,
   );
 
-  // ? Old approach of using totalInWords variable
-  // totalInWords ? true : false
   const [totalInWordsSwitch, setTotalInWordsSwitch] = useState<boolean>(true);
 
-  // Initial subtotal and total
   const [subTotal, setSubTotal] = useState<number>(0);
   const [totalAmount, setTotalAmount] = useState<number>(0);
 
-  // Types for discount, tax, and shipping. Amount | Percentage
   const [discountType, setDiscountType] = useState("amount");
   const [taxType, setTaxType] = useState("amount");
   const [shippingType, setShippingType] = useState("amount");
 
-  // When loading invoice, if received values, turn on the switches
   useEffect(() => {
     if (discount?.amount) {
       setDiscountSwitch(true);
@@ -127,9 +121,9 @@ export const ChargesContextProvider = ({ children }: ChargesContextProps) => {
     } else {
       setShippingType("percentage");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [discount?.amount, tax?.amount, shipping?.cost]);
 
-  // Check switches, if off set values to zero
   useEffect(() => {
     if (!discountSwitch) {
       setValue("details.discountDetails.amount", 0);
@@ -142,11 +136,12 @@ export const ChargesContextProvider = ({ children }: ChargesContextProps) => {
     if (!shippingSwitch) {
       setValue("details.shippingDetails.cost", 0);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [discountSwitch, taxSwitch, shippingSwitch]);
 
-  // Calculate total when values change
   useEffect(() => {
     calculateTotal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     itemsArray,
     totalInWordsSwitch,
@@ -159,13 +154,7 @@ export const ChargesContextProvider = ({ children }: ChargesContextProps) => {
     currency,
   ]);
 
-  /**
-   * Calculates the subtotal, total, and the total amount in words on the invoice.
-   */
   const calculateTotal = () => {
-    // Here Number(item.total) fixes a bug where an extra zero appears
-    // at the beginning of subTotal caused by toFixed(2) in item.total in single item
-    // Reason: toFixed(2) returns string, not a number instance
     const totalSum: number = itemsArray.reduce(
       (sum: number, item: ItemType) => sum + Number(item.total),
       0,
@@ -174,9 +163,9 @@ export const ChargesContextProvider = ({ children }: ChargesContextProps) => {
     setValue("details.subTotal", totalSum);
     setSubTotal(totalSum);
 
-    let discountAmount: number = parseFloat(discount!.amount.toString()) ?? 0;
-    let taxAmount: number = parseFloat(tax!.amount.toString()) ?? 0;
-    let shippingCost: number = parseFloat(shipping!.cost.toString()) ?? 0;
+    const discountAmount: number = parseFloat(discount!.amount.toString()) ?? 0;
+    const taxAmount: number = parseFloat(tax!.amount.toString()) ?? 0;
+    const shippingCost: number = parseFloat(shipping!.cost.toString()) ?? 0;
 
     let discountAmountType: string = "amount";
     let taxAmountType: string = "amount";

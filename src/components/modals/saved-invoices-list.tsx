@@ -22,9 +22,7 @@ export default function SavedInvoicesList({
   const { savedInvoices, onFormSubmit, deleteInvoice } = useInvoiceContext();
   const { reset } = useFormContext<InvoiceType>();
 
-  const updateFields = (selected: any) => {
-    selected.details.dueDate = new Date(selected.details.dueDate);
-    selected.details.invoiceDate = new Date(selected.details.invoiceDate);
+  const updateFields = (selected: InvoiceType) => {
     selected.details.invoiceLogo = "";
     selected.details.signature = {
       data: "",

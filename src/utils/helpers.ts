@@ -100,8 +100,10 @@ const isDataUrl = (str: string): boolean => str.startsWith("data:");
 
 const getInvoiceTemplate = async () => {
   try {
-    const module = await import(`@/components/home/preview/final-invoice-pdf`);
-    return module.default;
+    const component = await import(
+      `@/components/home/preview/final-invoice-pdf`
+    );
+    return component.default;
   } catch (err) {
     console.error(`Error importing template: ${err}`);
     return null;

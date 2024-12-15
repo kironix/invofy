@@ -76,7 +76,7 @@ export default function LineItems() {
         move(oldIndex, newIndex);
       }
     },
-    [fields],
+    [fields, move],
   );
 
   return (

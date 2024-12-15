@@ -71,6 +71,7 @@ export default function SingleItem({
       const calculatedTotal = (Number(rate) * Number(quantity))?.toFixed(2);
       setValue(`${name}[${index}].total` as Path<InvoiceType>, calculatedTotal);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rate, quantity]);
 
   const {

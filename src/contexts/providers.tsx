@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/contexts/theme-provider";
 import { TranslationProvider } from "@/contexts/translation-context";
 import { InvoiceType } from "@/types";
 import { InvoiceSchema } from "@/utils/schemas";
-import { FORM_DEFAULT_VALUES } from "@/utils/variables";
+import { ENV, FORM_DEFAULT_VALUES, FORM_FILL_VALUES } from "@/utils/variables";
 import { zodResolver } from "@hookform/resolvers/zod";
 import React from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -19,7 +19,8 @@ type ProvidersProps = {
 const Providers = ({ children }: ProvidersProps) => {
   const form = useForm<InvoiceType>({
     resolver: zodResolver(InvoiceSchema),
-    defaultValues: FORM_DEFAULT_VALUES,
+    defaultValues:
+      ENV === "development" ? FORM_FILL_VALUES : FORM_DEFAULT_VALUES,
   });
 
   return (
