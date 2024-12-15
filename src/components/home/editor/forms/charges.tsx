@@ -46,45 +46,36 @@ export default function Charges() {
 
   return (
     <div className="flex w-full flex-col gap-3">
-      <div className="flex w-full justify-center gap-8 pb-6">
-        <div className="space-y-2 text-center">
+      <div className="flex w-full justify-center gap-8 py-6">
+        <div className="flex flex-col items-center justify-center gap-3 text-center">
           <Label>{t("discount")}</Label>
-          <div>
-            <div>
-              <Switch
-                checked={discountSwitch}
-                onCheckedChange={(value) => {
-                  setDiscountSwitch(value);
-                }}
-              />
-            </div>
-          </div>
+          <Switch
+            checked={discountSwitch}
+            onCheckedChange={(value) => {
+              setDiscountSwitch(value);
+            }}
+            className="rounded-md [&_span]:rounded"
+          />
         </div>
-        <div className="space-y-2 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 text-center">
           <Label>{t("tax")}</Label>
-          <div>
-            <div>
-              <Switch
-                checked={taxSwitch}
-                onCheckedChange={(value) => {
-                  setTaxSwitch(value);
-                }}
-              />
-            </div>
-          </div>
+          <Switch
+            checked={taxSwitch}
+            onCheckedChange={(value) => {
+              setTaxSwitch(value);
+            }}
+            className="rounded-md [&_span]:rounded"
+          />
         </div>
-        <div className="space-y-2 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 text-center">
           <Label>{t("shipping")}</Label>
-          <div>
-            <div>
-              <Switch
-                checked={shippingSwitch}
-                onCheckedChange={(value) => {
-                  setShippingSwitch(value);
-                }}
-              />
-            </div>
-          </div>
+          <Switch
+            checked={shippingSwitch}
+            onCheckedChange={(value) => {
+              setShippingSwitch(value);
+            }}
+            className="rounded-md [&_span]:rounded"
+          />
         </div>
       </div>
       <div className="flex flex-col justify-center gap-y-3">
@@ -147,6 +138,7 @@ export default function Charges() {
             onCheckedChange={(value) => {
               setTotalInWordsSwitch(value);
             }}
+            className="rounded-md [&_span]:rounded"
           />
         </div>
       </div>

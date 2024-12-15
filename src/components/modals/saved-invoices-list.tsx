@@ -56,18 +56,17 @@ export default function SavedInvoicesList({
     <div className="flex max-h-72 flex-col gap-5 overflow-y-auto">
       {savedInvoices?.length > 0 ? (
         savedInvoices?.map((invoice, idx) => (
-          <Card key={idx} className="rounded-md border p-2">
+          <Card key={idx} className="rounded-xl border p-2">
             <CardContent className="flex flex-col justify-between gap-4 p-3 pt-3 md:flex-row">
               <div>
                 <p className="font-semibold">
                   Invoice #{invoice.details.invoiceNumber}{" "}
                 </p>
-                <small className="text-gray-500">
+                <small className="text-muted-foreground">
                   Updated at:{" "}
                   {format(invoice?.details?.updatedAt ?? new Date(), "PPP")}
                 </small>
-
-                <div>
+                <div className="pt-5">
                   <p>Sender: {invoice.sender.name}</p>
                   <p>Receiver: {invoice.receiver.name}</p>
                   <p>

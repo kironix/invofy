@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import DialogHelper from "@/components/dialog-helper";
 import { useInvoiceContext } from "@/contexts/invoice-context";
 import { formatNumber } from "@/utils/variables";
 import { useLocale, useTranslations } from "next-intl";
@@ -29,19 +22,16 @@ export default function InvoiceLoaderModal({
   const { savedInvoices } = useInvoiceContext();
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("title")}</DialogTitle>
-          <DialogDescription>
-            {t.rich("description", {
-              count: formatNumber(savedInvoices?.length, locale),
-            })}
-          </DialogDescription>
-        </DialogHeader>
-        <SavedInvoicesList setModalState={setOpen} />
-      </DialogContent>
-    </Dialog>
+    <DialogHelper
+      trigger={children}
+      title={t("title")}
+      description={t.rich("description", {
+        count: formatNumber(savedInvoices?.length, locale),
+      })}
+      open={open}
+      setOpen={setOpen}
+    >
+      <SavedInvoicesList setModalState={setOpen} />
+    </DialogHelper>
   );
 }

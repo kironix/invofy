@@ -6,10 +6,11 @@ import { ThemeProvider } from "@/contexts/theme-provider";
 import { TranslationProvider } from "@/contexts/translation-context";
 import { InvoiceType } from "@/types";
 import { InvoiceSchema } from "@/utils/schemas";
-import { ENV, FORM_DEFAULT_VALUES, FORM_FILL_VALUES } from "@/utils/variables";
+import { FORM_DEFAULT_VALUES } from "@/utils/variables";
 import { zodResolver } from "@hookform/resolvers/zod";
 import React from "react";
 import { FormProvider, useForm } from "react-hook-form";
+import SignatureContextProvider from "./signature-context";
 
 type ProvidersProps = {
   children: React.ReactNode;
@@ -18,8 +19,7 @@ type ProvidersProps = {
 const Providers = ({ children }: ProvidersProps) => {
   const form = useForm<InvoiceType>({
     resolver: zodResolver(InvoiceSchema),
-    defaultValues:
-      ENV === "development" ? FORM_FILL_VALUES : FORM_DEFAULT_VALUES,
+    defaultValues: FORM_DEFAULT_VALUES,
   });
 
   return (
@@ -27,7 +27,9 @@ const Providers = ({ children }: ProvidersProps) => {
       <TranslationProvider>
         <FormProvider {...form}>
           <InvoiceContextProvider>
-            <ChargesContextProvider>{children}</ChargesContextProvider>
+            <ChargesContextProvider>
+              <SignatureContextProvider>{children}</SignatureContextProvider>
+            </ChargesContextProvider>
           </InvoiceContextProvider>
         </FormProvider>
       </TranslationProvider>

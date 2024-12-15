@@ -28,7 +28,7 @@ export default function LocaleSwitcherSelect({
   const pathname = usePathname();
   const params = useParams();
 
-  function onSelectChange(value: string) {
+  const onSelectChange = (value: string) => {
     const nextLocale = value as Locale;
     startTransition(() => {
       router.replace(
@@ -37,23 +37,27 @@ export default function LocaleSwitcherSelect({
         { locale: nextLocale },
       );
     });
-  }
+  };
 
   return (
-    <Label
-      className={cn(isPending && "transition-opacity [&:disabled]:opacity-30")}
-    >
-      {label}
+    <div className="space-y-2">
+      <Label
+        className={cn(
+          isPending && "transition-opacity [&:disabled]:opacity-30",
+        )}
+      >
+        {label}
+      </Label>
       <Select
         defaultValue={defaultValue}
         disabled={isPending}
         onValueChange={onSelectChange}
       >
-        <SelectTrigger className="mt-1.5 w-full">
+        <SelectTrigger className="w-full">
           <SelectValue placeholder="Change Language" />
         </SelectTrigger>
         <SelectContent>{children}</SelectContent>
       </Select>
-    </Label>
+    </div>
   );
 }

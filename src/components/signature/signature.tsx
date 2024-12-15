@@ -1,11 +1,5 @@
 "use client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useSignatureContext } from "@/contexts/signature-context";
 import { cn } from "@/lib/utils";
@@ -23,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import BaseButton from "../base-button";
+import DialogHelper from "../dialog-helper";
 import DrawSignature from "./tabs/draw-signature";
 import TypeSignature from "./tabs/type-signature";
 import UploadSignature from "./tabs/upload-signature";
@@ -108,8 +103,8 @@ export default function SignatureModal() {
 
   return (
     <div className="flex">
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger>
+      <DialogHelper
+        trigger={
           <div className="space-y-4 text-start">
             <p className="text-sm font-medium leading-none">
               {t("steps.summary.signature.heading")}
@@ -154,34 +149,36 @@ export default function SignatureModal() {
               </div>
             )}
           </div>
-        </DialogTrigger>
-        <DialogContent className="select-none">
-          <DialogTitle>{t("steps.summary.signature.heading")}</DialogTitle>
-          <div className="grid grid-cols-3 gap-2">
-            {tabs.map((tab) => (
-              <BaseButton
-                key={tab.value}
-                type="button"
-                variant={activeTab === tab.value ? "default" : "outline"}
-                size="sm"
-                onClick={() => setActiveTab(tab.value)}
-                className="w-full"
-              >
-                {tab.label}
-              </BaseButton>
-            ))}
-          </div>
-          {activeTab === SignatureTabs.DRAW && (
-            <DrawSignature handleSaveSignature={handleSaveSignature} />
-          )}
-          {activeTab === SignatureTabs.TYPE && (
-            <TypeSignature handleSaveSignature={handleSaveSignature} />
-          )}
-          {activeTab === SignatureTabs.UPLOAD && (
-            <UploadSignature handleSaveSignature={handleSaveSignature} />
-          )}
-        </DialogContent>
-      </Dialog>
+        }
+        title={t("steps.summary.signature.heading")}
+        description={t("steps.summary.signature.description")}
+        open={open}
+        setOpen={setOpen}
+      >
+        <div className="grid grid-cols-3 gap-2">
+          {tabs.map((tab) => (
+            <BaseButton
+              key={tab.value}
+              type="button"
+              variant={activeTab === tab.value ? "default" : "outline"}
+              size="sm"
+              onClick={() => setActiveTab(tab.value)}
+              className="w-full"
+            >
+              {tab.label}
+            </BaseButton>
+          ))}
+        </div>
+        {activeTab === SignatureTabs.DRAW && (
+          <DrawSignature handleSaveSignature={handleSaveSignature} />
+        )}
+        {activeTab === SignatureTabs.TYPE && (
+          <TypeSignature handleSaveSignature={handleSaveSignature} />
+        )}
+        {activeTab === SignatureTabs.UPLOAD && (
+          <UploadSignature handleSaveSignature={handleSaveSignature} />
+        )}
+      </DialogHelper>
     </div>
   );
 }

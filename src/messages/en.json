@@ -107,7 +107,7 @@
         "billTo": "Bill To",
         "name": "Name",
         "address": "Address",
-        "zipCode": "Zip",
+        "zipCode": "Zip Code",
         "city": "City",
         "country": "Country",
         "email": "Email",
@@ -165,6 +165,7 @@
         "heading": "Summary",
         "signature": {
           "heading": "Signature",
+          "description": "Please sign below to confirm and accept this invoice.",
           "placeholder": "Click to add signature",
           "draw": "Draw",
           "type": "Type",

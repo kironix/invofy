@@ -2,8 +2,6 @@ import BaseButton from "@/components/base-button";
 import FormFieldWrapper from "@/components/form-field-wrapper";
 import FormTextarea from "@/components/form-textarea";
 import Signature from "@/components/signature/signature";
-import { ChargesContextProvider } from "@/contexts/charge-context";
-import SignatureContextProvider from "@/contexts/signature-context";
 import { InvoiceType } from "@/types";
 import { Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -17,9 +15,7 @@ export default function Summary() {
   return (
     <FormFieldWrapper title={t("heading")}>
       <div className="space-y-2">
-        <SignatureContextProvider>
-          <Signature />
-        </SignatureContextProvider>
+        <Signature />
         {watch("details.signature.data") && (
           <BaseButton
             type="button"
@@ -34,9 +30,7 @@ export default function Summary() {
           </BaseButton>
         )}
       </div>
-      <ChargesContextProvider>
-        <Charges />
-      </ChargesContextProvider>
+      <Charges />
       <FormTextarea
         name="details.additionalNotes"
         label={t("additionalNotes")}
