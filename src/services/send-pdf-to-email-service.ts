@@ -29,7 +29,7 @@ export async function sendPdfToEmailService(
 
   try {
     const mailOptions: SendMailOptions = {
-      from: "Invofy",
+      from: NODEMAILER_EMAIL,
       to: email,
       subject: `Invoice Ready: #${invoiceNumber}`,
       html: emailHTML,
