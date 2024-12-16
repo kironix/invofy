@@ -28,7 +28,7 @@ export default function SendPdfEmail({ invoiceNumber }: SendPdfEmailProps) {
         <Body className="bg-gray-100">
           <Container>
             <Section className="border-black-950 my-10 rounded-md bg-white px-10 py-4">
-              <Img src={logo} alt="Invofy Logo" width={200} height={120} />
+              <Img src={logo} alt="Invofy Logo" width={200} height={200} />
               <Heading className="leading-tight">
                 Thanks for using Invofy!
               </Heading>
