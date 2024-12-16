@@ -129,19 +129,7 @@
           "placeholder": "Select a currency"
         },
         "invoiceTemplate": {
-          "label": "Invoice Template",
-          "placeholder": "Select a template",
-          "isDefault": "Default",
-          "templates": {
-            "templateOne": {
-              "label": "Invoice 01",
-              "description": "In this template, invoice number will be displayed at the right side and sender details will be displayed at the left side."
-            },
-            "templateTwo": {
-              "label": "Invoice 02",
-              "description": "In this template, invoice number will be displayed at the left side and sender details will be displayed at the below of the invoice number."
-            }
-          }
+          "label": "Invoice Template"
         }
       },
       "lineItems": {

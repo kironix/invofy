@@ -1,4 +1,5 @@
 import { InvoiceSchema, ItemSchema } from "@/utils/schemas";
+import { StaticImageData } from "next/image";
 import { FieldPath, UseFormReturn } from "react-hook-form";
 import z from "zod";
 
@@ -19,8 +20,7 @@ export type CurrencyDetails = {
 
 export type TemplateType = {
   value: string;
-  label: string;
-  description: string;
+  label: StaticImageData;
 };
 
 export type SignatureColor = {
