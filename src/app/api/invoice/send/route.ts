@@ -1,6 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-
 import { sendPdfToEmailService } from "@/services/send-pdf-to-email-service";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
@@ -16,7 +15,6 @@ export async function POST(req: NextRequest) {
       });
     }
   } catch (err) {
-    console.log(err);
     return new NextResponse("Failed to send email", { status: 500 });
   }
 }

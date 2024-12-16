@@ -20,7 +20,8 @@ export async function sendPdfToEmailService(
 ): Promise<boolean> {
   const fd = await req.formData();
 
-  const email = fd.get("email") as string;
+  const emails = fd.get("emails") as string;
+  const emailArray = JSON.parse(emails);
   const invoicePdf = fd.get("invoicePdf") as File;
   const invoiceNumber = fd.get("invoiceNumber") as string;
 
@@ -30,7 +31,7 @@ export async function sendPdfToEmailService(
   try {
     const mailOptions: SendMailOptions = {
       from: NODEMAILER_EMAIL,
-      to: email,
+      to: emailArray,
       subject: `Invoice Ready: #${invoiceNumber}`,
       html: emailHTML,
       attachments: [

@@ -225,7 +225,7 @@
         "title": "Send Invoice",
         "description": "Please enter the email address to send the invoice",
         "email": "Email",
-        "placeholder": "Enter email address",
+        "placeholder": "Enter email address and press enter/type comma",
         "errors": {
           "invalid": "Invalid email address",
           "required": "Email is required"

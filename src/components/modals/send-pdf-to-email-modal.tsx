@@ -1,15 +1,15 @@
 "use client";
 
 import BaseButton from "@/components/base-button";
-import { Input } from "@/components/ui/input";
+import DialogHelper from "@/components/dialog-helper";
 import { Label } from "@/components/ui/label";
 import { isValidEmail } from "@/utils/helpers";
+import { Tag, TagInput } from "emblor";
 import { useTranslations } from "next-intl";
 import React, { useState } from "react";
-import DialogHelper from "../dialog-helper";
 
 type SendPdfToEmailModalProps = {
-  sendPdfToMail: (email: string) => Promise<void>;
+  sendPdfToMail: (emails: string[]) => Promise<void>;
   children: React.ReactNode;
 };
 
@@ -19,29 +19,28 @@ export default function SendPdfToEmailModal({
 }: SendPdfToEmailModalProps) {
   const t = useTranslations("form.preview.sendEmail");
 
-  const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
+  const [open, setOpen] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [emails, setEmails] = useState<Tag[]>([]);
+  const [activeEmailIndex, setActiveEmailIndex] = useState<number | null>(null);
+  const [error, setError] = useState<string>("");
 
   const handleSendPdf = async () => {
-    if (!email) {
-      return setError(t("errors.required"));
+    if (!emails.length) {
+      setError(t("errors.required"));
+      return;
     }
 
     setLoading(true);
 
-    if (isValidEmail(email)) {
-      await sendPdfToMail(email).finally(() => {
-        setError("");
-        setLoading(false);
-        setEmail("");
-        setOpen(false);
-      });
-    } else {
+    const body = emails.map((email) => email.text);
+
+    await sendPdfToMail(body).finally(() => {
+      setError("");
       setLoading(false);
-      setError(t("errors.invalid"));
-    }
+      setEmails([]);
+      setOpen(false);
+    });
   };
 
   return (
@@ -52,7 +51,7 @@ export default function SendPdfToEmailModal({
       open={open}
       setOpen={(value) => {
         if (!value) {
-          setEmail("");
+          setEmails([]);
           setError("");
         }
         setOpen(value);
@@ -60,12 +59,28 @@ export default function SendPdfToEmailModal({
     >
       <div className="space-y-2 pt-2">
         <Label htmlFor="email">{t("email")}</Label>
-        <Input
-          id="email"
-          type="email"
+        <TagInput
           placeholder={t("placeholder")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          tags={emails}
+          setTags={(newTags) => {
+            setEmails(newTags);
+            setError("");
+          }}
+          minTags={1}
+          maxTags={5}
+          activeTagIndex={activeEmailIndex}
+          setActiveTagIndex={setActiveEmailIndex}
+          shape="rounded"
+          animation="bounce"
+          inlineTags={false}
+          inputFieldPosition="top"
+          validateTag={(tag) => {
+            if (!isValidEmail(tag)) {
+              setError(t("errors.invalid"));
+              return false;
+            }
+            return true;
+          }}
         />
         {!loading && error && (
           <p className="pt-3 text-xs text-destructive">{error}</p>

@@ -3,8 +3,8 @@ import { toast } from "./use-toast";
 
 const useToasts = () => {
   type SendErrorType = {
-    email: string;
-    sendPdfToMail: (email: string) => void;
+    emails: string[];
+    sendPdfToMail: (emails: string[]) => void;
   };
 
   const newInvoiceSuccess = () => {
@@ -52,13 +52,13 @@ const useToasts = () => {
     });
   };
 
-  const sendPdfError = ({ email, sendPdfToMail }: SendErrorType) => {
+  const sendPdfError = ({ emails, sendPdfToMail }: SendErrorType) => {
     toast({
       variant: "destructive",
       title: "Error",
       description: "Something went wrong. Try again in a moment",
       action: (
-        <ToastAction onClick={() => sendPdfToMail(email)} altText="Try again">
+        <ToastAction onClick={() => sendPdfToMail(emails)} altText="Try again">
           Try again
         </ToastAction>
       ),

@@ -35,7 +35,7 @@ const defaultInvoiceContext = {
   previewPdfInTab: () => {},
   saveInvoice: () => {},
   deleteInvoice: (index: number) => {},
-  sendPdfToMail: (email: string): Promise<void> => Promise.resolve(),
+  sendPdfToMail: (email: string[]): Promise<void> => Promise.resolve(),
   exportInvoiceAs: (exportAs: ExportTypes) => {},
   areAllFieldsEmpty: false,
   fillPercentage: 0,
@@ -206,9 +206,9 @@ export const InvoiceContextProvider = ({
     }
   };
 
-  const sendPdfToMail = async (email: string) => {
+  const sendPdfToMail = async (emails: string[]) => {
     const fd = new FormData();
-    fd.append("email", email);
+    fd.append("emails", JSON.stringify(emails));
     fd.append(
       "invoicePdf",
       invoicePdf,
@@ -224,10 +224,10 @@ export const InvoiceContextProvider = ({
       if (res.ok) {
         sendPdfSuccess();
       } else {
-        sendPdfError({ email, sendPdfToMail });
+        sendPdfError({ emails, sendPdfToMail });
       }
     } catch (error) {
-      sendPdfError({ email, sendPdfToMail });
+      sendPdfError({ emails, sendPdfToMail });
     }
   };
 
